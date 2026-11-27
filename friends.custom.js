@@ -1,4 +1,4 @@
-/* HaveFun_gif v1.0.0 — Friends Window Controller */
+/* HaveFun_gif v1.0.9 — Friends Window Controller */
 (() => {
   if (!document.documentElement.classList.contains("MillenniumWindow_FriendsList")) {
     return;
@@ -39,8 +39,11 @@
     panel.id = "hf-friends-panel";
     panel.innerHTML = `
       <div class="hf-fr-head" id="hf-fr-drag" title="Перетащи панель за шапку">
-        <span style="display:inline-flex;align-items:center;gap:6px;">${HF_SVG} Друзья (тяни меня)</span>
-        <button id="hf-fr-close">✕</button>
+        <span id="hf-fr-title" style="display:inline-flex;align-items:center;gap:6px;">${HF_SVG} <span id="hf-fr-title-txt">Друзья (тяни меня)</span></span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="hf-fr-lang" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#eef1f8;border-radius:6px;padding:1px 6px;font-size:10px;cursor:pointer;">RU</button>
+          <button id="hf-fr-close">✕</button>
+        </div>
       </div>
       <div class="hf-fr-row">
         <button class="hf-fr-btn" id="hf-fr-pick">GIF / Видео</button>
@@ -138,6 +141,74 @@
 
     let currentUrl = null;
     let currentVideo = null;
+
+
+    const FR_I18N = {
+      en: {
+        btnTip: "Friends Window Settings (Alt+B)",
+        dragTip: "Drag panel by header",
+        title: "Friends (drag me)",
+        pick: "GIF / Video",
+        toggle: "On / Off",
+        reset: "Reset",
+        fitCover: "Fit: Cover",
+        fitFill: "Fit: Stretch (fill)",
+        fitContain: "Fit: Contain",
+        zoom: "Zoom:",
+        sx: "Stretch X:",
+        sy: "Stretch Y:",
+        px: "Shift X:",
+        py: "Shift Y:",
+        dim: "Dim:",
+        alpha: "Opacity (0% = glass):",
+        accent: "Accent"
+      },
+      ru: {
+        btnTip: "Настройки окна Друзей (Alt+B)",
+        dragTip: "Перетащи панель за шапку",
+        title: "Друзья (тяни меня)",
+        pick: "GIF / Видео",
+        toggle: "Вкл / Выкл",
+        reset: "Сброс",
+        fitCover: "Подгонка: Заполнить (cover)",
+        fitFill: "Подгонка: Растянуть (fill)",
+        fitContain: "Подгонка: Вписать (contain)",
+        zoom: "Масштаб:",
+        sx: "Раст. X:",
+        sy: "Раст. Y:",
+        px: "Сдвиг X:",
+        py: "Сдвиг Y:",
+        dim: "Затемнение:",
+        alpha: "Плотность (0% = стекло):",
+        accent: "Акцент"
+      }
+    };
+    function applyFrLang(lang) {
+      const l = lang === "en" ? "en" : "ru";
+      const t = FR_I18N[l];
+      localStorage.setItem("hf_lang", l);
+      btn.title = t.btnTip;
+      panel.querySelector("#hf-fr-drag").title = t.dragTip;
+      panel.querySelector("#hf-fr-title-txt").textContent = t.title;
+      panel.querySelector("#hf-fr-lang").textContent = l.toUpperCase();
+      panel.querySelector("#hf-fr-pick").textContent = t.pick;
+      panel.querySelector("#hf-fr-toggle").textContent = t.toggle;
+      panel.querySelector("#hf-fr-reset").textContent = t.reset;
+      if (fitSel.options[0]) fitSel.options[0].textContent = t.fitCover;
+      if (fitSel.options[1]) fitSel.options[1].textContent = t.fitFill;
+      if (fitSel.options[2]) fitSel.options[2].textContent = t.fitContain;
+      const setLbl = (el, txt) => {
+        for (const n of el.parentElement.childNodes) {
+          if (n.nodeType === 3 && n.textContent.trim()) { n.textContent = txt + " "; return; }
+        }
+      };
+      setLbl(zoomV, t.zoom); setLbl(sxV, t.sx); setLbl(syV, t.sy);
+      setLbl(pxV, t.px); setLbl(pyV, t.py); setLbl(dimVal, t.dim); setLbl(alphaVal, t.alpha);
+      accentPicker.previousElementSibling.textContent = t.accent;
+    }
+    panel.querySelector("#hf-fr-lang").addEventListener("click", () => {
+      applyFrLang((localStorage.getItem("hf_lang") || "ru") === "ru" ? "en" : "ru");
+    });
 
     function hexToSoft(hex) {
       const r = parseInt(hex.slice(1, 3), 16);
@@ -281,6 +352,7 @@
   
 
     syncFromStorage();
+    applyFrLang(localStorage.getItem("hf_lang") || "ru");
     body.classList.add("hf-fr-bg-active");
 
     function markFriendsState(open) {
@@ -330,7 +402,7 @@
     document.addEventListener("visibilitychange", syncVideo);
     window.addEventListener("blur", () => currentVideo && currentVideo.pause());
     window.addEventListener("focus", syncVideo);
-    window.addEventListener("storage", syncFromStorage);
+    window.addEventListener("storage", () => { syncFromStorage(); applyFrLang(localStorage.getItem("hf_lang") || "ru"); });
     window.addEventListener("keydown", (e) => {
       if (e.altKey && e.code === "KeyB") panel.classList.toggle("open");
     });

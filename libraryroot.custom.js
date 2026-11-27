@@ -1,4 +1,4 @@
-/* HaveFun_gif v1.0.8 — Main Controller */
+/* HaveFun_gif v1.0.9 — Main Controller */
 (() => {
   if (!document.documentElement.classList.contains("MillenniumWindow_MainSteamWindow")) {
     return;
@@ -517,8 +517,9 @@
     panel.id = "hf-studio-panel";
     panel.innerHTML = `
       <div class="hf-header">
-        <span class="hf-title" style="display:inline-flex;align-items:center;gap:7px;">${HF_SVG} HaveFun_gif v1.0.8</span>
+        <span class="hf-title" style="display:inline-flex;align-items:center;gap:7px;">${HF_SVG} HaveFun_gif v1.0.9</span>
         <div style="display:flex;gap:5px;align-items:center;">
+          <button class="hf-btn" id="hf-lang-btn" style="padding:3px 7px;font-size:10px;" title="RU / EN">RU</button>
           <button class="hf-btn" id="hf-tab-main" style="padding:3px 7px;font-size:10px;">Тема</button>
           <button class="hf-btn" id="hf-tab-code" style="padding:3px 7px;font-size:10px;">&lt;/&gt; JS/CSS</button>
           <button class="hf-close" id="hf-close-btn" title="Закрыть">✕</button>
@@ -822,7 +823,7 @@
       if (on) {
         body.classList.remove("hf-pb-edit-mode");
         panel.classList.remove("open");
-        logoHud.querySelector("#hf-hud-mode-lbl").textContent = "Тяни логотип мышкой";
+        logoHud.querySelector("#hf-hud-mode-lbl").textContent = (localStorage.getItem("hf_lang") === "en") ? I18N.en.hudLogo : I18N.ru.hudLogo;
         logoHud.classList.add("active");
         const img = document.querySelector("img.TitleLogo");
         if (img) {
@@ -992,6 +993,280 @@
       root.style.setProperty("--hf-panel-alpha", val);
       body.classList.toggle("hf-pure-glass", n === 0);
     }
+
+
+    const I18N = {
+      en: {
+        tabMain: "Theme",
+        tabCode: "</> JS/CSS",
+        closeTitle: "Close",
+        bgSection: "Fullscreen GIF / Video (auto-pause when minimized)",
+        pickMedia: "Choose File",
+        toggleBg: "On / Off",
+        fitCover: "Fit: Cover",
+        fitFill: "Fit: Stretch (fill)",
+        fitContain: "Fit: Contain",
+        reset: "Reset",
+        zoom: "Overall Zoom:",
+        sx: "Stretch X:",
+        sy: "Stretch Y:",
+        px: "Shift X:",
+        py: "Shift Y:",
+        dim: "Background Dim:",
+        alpha: "Panel Opacity (0% = glass / 100% = solid):",
+        fxSection: "Visual Effects (13 modes, paused in games)",
+        fxNone: "Effect: Off",
+        fxSnow: "❄ Snow",
+        fxRain: "🌧 Rain",
+        fxPetals: "🌸 Petals",
+        fxEmbers: "🔥 Embers",
+        fxStardust: "✨ Stardust",
+        fxMatrix: "💻 Matrix",
+        fxNeon: "⚡ Neon Lines",
+        fxBubbles: "🫧 Bubbles",
+        fxMeteors: "🌟 Shooting Stars",
+        fxLeaves: "🍂 Autumn Leaves",
+        fxConstellation: "🌌 Constellations",
+        fxAurora: "🌈 Aurora",
+        fxClouds: "☁ Clouds / Mist",
+        fxInt: "Effect Intensity:",
+        fxColor: "Effect Color",
+        logoSection: "Game Logo (move, hide & animate)",
+        editLogo: "Move & Resize",
+        animNone: "Logo Animation: None",
+        animFloat: "🌊 Float",
+        animPulse: "💓 Pulse",
+        animGlow: "✨ Neon Glow",
+        animGlitch: "⚡ Glitch",
+        animSway: "🔄 Gentle Sway",
+        animRgb: "🌈 Rainbow (RGB)",
+        animShimmer: "💫 Shimmer",
+        lspeed: "Speed:",
+        lpower: "Strength:",
+        hideLogo: "Hide game logo",
+        pbSection: "Play Bar (move & minimal mode)",
+        editPb: "Move Play Bar",
+        playOnly: "Play button only (minimal mode)",
+        colorsSection: "Per-Zone Colors & Text/Icon Clarity",
+        accentMain: "All Zones (main accent)",
+        accentSide: "Game list text",
+        accentPb: "Play bar text",
+        accentLow: "Lower cards text",
+        layoutSection: "Header & Layout",
+        topbarTrans: "Transparent header (text & icons only)",
+        accentAll: "Tint icons & header with accent",
+        cleanGame: "Clean game page (hide extra blocks)",
+        haloPow: "Text & icon outline strength:",
+        haloColor: "Outline / shadow color",
+        sideRight: "Game list on the right",
+        wideFriends: "Expand Friends button",
+        jsLabel: "Quick JS Editor",
+        jsPlaceholder: "// Paste your JS code here...",
+        jsRun: "▶ Run",
+        jsSave: "💾 Auto-run",
+        cssLabel: "Quick CSS Editor",
+        cssPlaceholder: "/* Custom CSS... */",
+        cssApply: "Apply CSS",
+        hudLogo: "Drag logo",
+        hudPb: "Drag play bar",
+        hudWheel: "Wheel: size",
+        hudDone: "Done",
+        tipSidebar: "Collapse / expand game list",
+        tipFriends: "Open / minimize Friends & Chat",
+        tipDl: "Downloads",
+        tipAdd: "Add a Game",
+        tipStudio: "Theme settings, effects & JS editor (Alt+B)"
+      },
+      ru: {
+        tabMain: "Тема",
+        tabCode: "</> JS/CSS",
+        closeTitle: "Закрыть",
+        bgSection: "Полноэкранная GIF / Видео (автопауза при сворачивании)",
+        pickMedia: "Выбрать файл",
+        toggleBg: "Вкл / Выкл",
+        fitCover: "Подгонка: Заполнить (cover)",
+        fitFill: "Подгонка: Растянуть на экран (fill)",
+        fitContain: "Подгонка: Вписать целиком (contain)",
+        reset: "Сброс",
+        zoom: "Общий масштаб (Зум):",
+        sx: "Растянуть X:",
+        sy: "Растянуть Y:",
+        px: "Сдвиг X:",
+        py: "Сдвиг Y:",
+        dim: "Затемнение фона:",
+        alpha: "Плотность панелей (0% = стекло / 100% = глухо):",
+        fxSection: "Визуальные эффекты (13 шт., автопауза в играх)",
+        fxNone: "Эффект: Выкл",
+        fxSnow: "❄ Снег",
+        fxRain: "🌧 Дождь",
+        fxPetals: "🌸 Лепестки (сакура / мак)",
+        fxEmbers: "🔥 Искры и угли",
+        fxStardust: "✨ Звёздная пыль",
+        fxMatrix: "💻 Матрица (код)",
+        fxNeon: "⚡ Неоновые линии",
+        fxBubbles: "🫧 Пузырьки",
+        fxMeteors: "🌟 Падающие звёзды",
+        fxLeaves: "🍂 Осенние листья",
+        fxConstellation: "🌌 Созвездия (паутина)",
+        fxAurora: "🌈 Северное сияние",
+        fxClouds: "☁ Облака / Дымка",
+        fxInt: "Интенсивность эффекта:",
+        fxColor: "Цвет эффектов",
+        logoSection: "Логотип игры (перенос, скрытие и анимация)",
+        editLogo: "Передвинуть и увеличить",
+        animNone: "Анимация логотипа: Нет",
+        animFloat: "🌊 Плавное парение (левитация)",
+        animPulse: "💓 Пульсация (дыхание)",
+        animGlow: "✨ Неоновое свечение",
+        animGlitch: "⚡ Глитч (киберпанк)",
+        animSway: "🔄 Лёгкое покачивание",
+        animRgb: "🌈 Радужное переливание (RGB)",
+        animShimmer: "💫 Мягкое мерцание",
+        lspeed: "Скорость:",
+        lpower: "Сила:",
+        hideLogo: "Скрыть логотип игры",
+        pbSection: "Плейбар (перенос и минимализм)",
+        editPb: "Передвинуть плейбар",
+        playOnly: "Только кнопка «Играть» (минимал-режим)",
+        colorsSection: "Цвета по зонам и чёткость текста/иконок",
+        accentMain: "Всё целиком (главный цвет)",
+        accentSide: "Текст списка игр",
+        accentPb: "Текст плейбара",
+        accentLow: "Текст ниже плейбара (карточки)",
+        layoutSection: "Шапка и раскладка",
+        topbarTrans: "Прозрачная шапка (только текст и иконки)",
+        accentAll: "Красить иконки и шапку в акцентный цвет",
+        cleanGame: "Чистый экран игры (убрать лишние блоки)",
+        haloPow: "Сила обводки текста и иконок:",
+        haloColor: "Цвет обводки / тени",
+        sideRight: "Список игр справа",
+        wideFriends: "Увеличить вкладку «Друзья»",
+        jsLabel: "Быстрый JS редактор",
+        jsPlaceholder: "// Вставь свой JS код сюда...",
+        jsRun: "▶ Выполнить",
+        jsSave: "💾 Автозапуск",
+        cssLabel: "Быстрый CSS редактор",
+        cssPlaceholder: "/* Свой CSS код... */",
+        cssApply: "Применить CSS",
+        hudLogo: "Тяни логотип мышкой",
+        hudPb: "Тяни плейбар мышкой",
+        hudWheel: "Колёсико: размер",
+        hudDone: "Готово",
+        tipSidebar: "Свернуть / развернуть список игр",
+        tipFriends: "Открыть / свернуть Друзья и чат",
+        tipDl: "Управление загрузками",
+        tipAdd: "Добавить игру",
+        tipStudio: "Настройки темы, эффекты и JS редактор (Alt+B)"
+      }
+    };
+
+    function setLabelText(el, txt) {
+      if (!el) return;
+      for (const node of el.childNodes) {
+        if (node.nodeType === 3 && node.textContent.trim()) {
+          node.textContent = txt + " ";
+          return;
+        }
+      }
+      el.prepend(document.createTextNode(txt + " "));
+    }
+
+    function applyLang(lang) {
+      const l = lang === "en" ? "en" : "ru";
+      const t = I18N[l];
+      localStorage.setItem("hf_lang", l);
+      const langBtn = panel.querySelector("#hf-lang-btn");
+      if (langBtn) langBtn.textContent = l.toUpperCase();
+      panel.querySelector("#hf-tab-main").textContent = t.tabMain;
+      panel.querySelector("#hf-tab-code").textContent = t.tabCode;
+      panel.querySelector("#hf-close-btn").title = t.closeTitle;
+
+      const labels = panel.querySelectorAll("#hf-view-main .hf-label");
+      const labelKeys = ["bgSection", "fxSection", "logoSection", "pbSection", "colorsSection", "layoutSection"];
+      labels.forEach((el, i) => { if (labelKeys[i]) el.textContent = t[labelKeys[i]]; });
+
+      panel.querySelector("#hf-pick-media").textContent = t.pickMedia;
+      panel.querySelector("#hf-toggle-bg").textContent = t.toggleBg;
+      panel.querySelector("#hf-reset-bg").textContent = t.reset;
+      panel.querySelector("#hf-edit-logo-btn").textContent = t.editLogo;
+      panel.querySelector("#hf-reset-logo-btn").textContent = t.reset;
+      panel.querySelector("#hf-edit-pb-btn").textContent = t.editPb;
+      panel.querySelector("#hf-reset-pb-btn").textContent = t.reset;
+
+      const fitOpts = fitSelect.options;
+      if (fitOpts[0]) fitOpts[0].textContent = t.fitCover;
+      if (fitOpts[1]) fitOpts[1].textContent = t.fitFill;
+      if (fitOpts[2]) fitOpts[2].textContent = t.fitContain;
+
+      const fxMap = { none: "fxNone", snow: "fxSnow", rain: "fxRain", petals: "fxPetals", embers: "fxEmbers", stardust: "fxStardust", matrix: "fxMatrix", neon: "fxNeon", bubbles: "fxBubbles", meteors: "fxMeteors", leaves: "fxLeaves", constellation: "fxConstellation", aurora: "fxAurora", clouds: "fxClouds" };
+      for (const opt of fxSelect.options) { if (fxMap[opt.value]) opt.textContent = t[fxMap[opt.value]]; }
+
+      const animMap = { none: "animNone", float: "animFloat", pulse: "animPulse", glow: "animGlow", glitch: "animGlitch", sway: "animSway", rgb: "animRgb", shimmer: "animShimmer" };
+      for (const opt of logoAnimSelect.options) { if (animMap[opt.value]) opt.textContent = t[animMap[opt.value]]; }
+
+      setLabelText(zoomVal.parentElement, t.zoom);
+      setLabelText(sxVal.parentElement, t.sx);
+      setLabelText(syVal.parentElement, t.sy);
+      setLabelText(xVal.parentElement, t.px);
+      setLabelText(yVal.parentElement, t.py);
+      setLabelText(dimVal.parentElement, t.dim);
+      setLabelText(alphaVal.parentElement, t.alpha);
+      setLabelText(fxIntVal.parentElement, t.fxInt);
+      setLabelText(logoSpeedVal.parentElement, t.lspeed);
+      setLabelText(logoPowerVal.parentElement, t.lpower);
+      setLabelText(haloPowVal.parentElement, t.haloPow);
+
+      fxColorPicker.previousElementSibling.textContent = t.fxColor;
+      accentPicker.previousElementSibling.textContent = t.accentMain;
+      sideTextPicker.previousElementSibling.textContent = t.accentSide;
+      pbTextPicker.previousElementSibling.textContent = t.accentPb;
+      lowTextPicker.previousElementSibling.textContent = t.accentLow;
+      haloColorPicker.previousElementSibling.textContent = t.haloColor;
+
+      const chkMap = [
+        ["#hf-chk-hidelogo", t.hideLogo],
+        ["#hf-chk-playonly", t.playOnly],
+        ["#hf-chk-topbar-trans", t.topbarTrans],
+        ["#hf-chk-accent-all", t.accentAll],
+        ["#hf-chk-cleangame", t.cleanGame],
+        ["#hf-chk-sidebar-right", t.sideRight],
+        ["#hf-chk-headercenter", t.wideFriends]
+      ];
+      for (const [sel, txt] of chkMap) {
+        const el = panel.querySelector(sel);
+        if (el && el.nextElementSibling) el.nextElementSibling.textContent = txt;
+      }
+
+      const codeLabels = panel.querySelectorAll("#hf-view-code .hf-label");
+      if (codeLabels[0]) codeLabels[0].textContent = t.jsLabel;
+      if (codeLabels[1]) codeLabels[1].textContent = t.cssLabel;
+      jsEditor.placeholder = t.jsPlaceholder;
+      cssEditor.placeholder = t.cssPlaceholder;
+      panel.querySelector("#hf-js-run").textContent = t.jsRun;
+      panel.querySelector("#hf-js-save").textContent = t.jsSave;
+      panel.querySelector("#hf-css-apply").textContent = t.cssApply;
+
+      const hudMode = logoHud.querySelector("#hf-hud-mode-lbl");
+      if (hudMode) hudMode.textContent = body.classList.contains("hf-pb-edit-mode") ? t.hudPb : t.hudLogo;
+      logoHud.querySelector("#hf-logo-reset-hud").textContent = t.reset;
+      logoHud.querySelector("#hf-logo-done-hud").textContent = t.hudDone;
+
+      const sb = document.getElementById("hf-sidebar-toggle-btn");
+      if (sb) sb.title = t.tipSidebar;
+      const fb = document.querySelector(".FriendsButton.hf-friends-float");
+      if (fb) fb.title = t.tipFriends;
+      const dl = document.querySelector(".DownloadStatus.hf-dock-btn");
+      if (dl) dl.title = t.tipDl;
+      const ad = document.querySelector(".AddGameButton.hf-dock-btn");
+      if (ad) ad.title = t.tipAdd;
+      const st = document.getElementById("hf-studio-btn");
+      if (st) st.title = t.tipStudio;
+    }
+
+    panel.querySelector("#hf-lang-btn").addEventListener("click", () => {
+      const next = (localStorage.getItem("hf_lang") || "ru") === "ru" ? "en" : "ru";
+      applyLang(next);
+    });
 
     function applyPrefs() {
       const fit = localStorage.getItem(KEYS.fit) || "cover";
@@ -1203,6 +1478,7 @@
     }, 600);
 
     applyPrefs();
+    applyLang(localStorage.getItem("hf_lang") || "ru");
     arrangeTopBar();
     setTimeout(arrangeTopBar, 800);
     setTimeout(arrangeTopBar, 2000);
@@ -1260,7 +1536,7 @@
       if (on) {
         body.classList.remove("hf-logo-edit-mode");
         panel.classList.remove("open");
-        logoHud.querySelector("#hf-hud-mode-lbl").textContent = "Тяни плейбар мышкой";
+        logoHud.querySelector("#hf-hud-mode-lbl").textContent = (localStorage.getItem("hf_lang") === "en") ? I18N.en.hudPb : I18N.ru.hudPb;
         logoHud.classList.add("active");
         const pb = getMainPlaybar();
         if (pb) {
