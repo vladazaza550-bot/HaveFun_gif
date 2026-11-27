@@ -301,34 +301,6 @@
         backdrop.appendChild(img);
       }
       body.classList.add("hf-fr-bg-active");
-
-    function markFriendsState(open) {
-      localStorage.setItem("hf83_friends_open", open ? "1" : "0");
-      if (open) localStorage.setItem("hf83_friends_beat", String(Date.now()));
-    }
-    markFriendsState(!document.hidden);
-    setInterval(() => {
-      if (!document.hidden) markFriendsState(true);
-    }, 3000);
-    document.addEventListener("visibilitychange", () => markFriendsState(!document.hidden));
-    window.addEventListener("focus", () => markFriendsState(true));
-    window.addEventListener("beforeunload", () => markFriendsState(false));
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === "hf83_friends_cmd" && e.newValue && e.newValue.startsWith("minimize:")) {
-        markFriendsState(false);
-        try {
-          if (window.SteamClient && window.SteamClient.Window && window.SteamClient.Window.Minimize) {
-            window.SteamClient.Window.Minimize();
-          } else {
-            window.close();
-          }
-        } catch {
-          window.close();
-        }
-      }
-    });
-
       syncVideo();
     }
 
@@ -352,39 +324,10 @@
       localStorage.setItem(KEYS.sy, "1");
       localStorage.setItem(KEYS.px, "50");
       localStorage.setItem(KEYS.py, "50");
-  
-
-    syncFromStorage();
-    applyFrLang(getFrLang());
-    body.classList.add("hf-fr-bg-active");
-
-    function markFriendsState(open) {
-      localStorage.setItem("hf83_friends_open", open ? "1" : "0");
-      if (open) localStorage.setItem("hf83_friends_beat", String(Date.now()));
-    }
-    markFriendsState(!document.hidden);
-    setInterval(() => {
-      if (!document.hidden) markFriendsState(true);
-    }, 3000);
-    document.addEventListener("visibilitychange", () => markFriendsState(!document.hidden));
-    window.addEventListener("focus", () => markFriendsState(true));
-    window.addEventListener("beforeunload", () => markFriendsState(false));
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === "hf83_friends_cmd" && e.newValue && e.newValue.startsWith("minimize:")) {
-        markFriendsState(false);
-        try {
-          if (window.SteamClient && window.SteamClient.Window && window.SteamClient.Window.Minimize) {
-            window.SteamClient.Window.Minimize();
-          } else {
-            window.close();
-          }
-        } catch {
-          window.close();
-        }
-      }
-    });
-
+      localStorage.setItem(KEYS.dim, "0.25");
+      localStorage.setItem(KEYS.alpha, "0.20");
+      syncFromStorage();
+      body.classList.add("hf-fr-bg-active");
     });
 
     fitSel.addEventListener("change", (e) => { root.style.setProperty("--hf-fr-fit", e.target.value); localStorage.setItem(KEYS.fit, e.target.value); });
@@ -411,6 +354,7 @@
     });
 
     syncFromStorage();
+    applyFrLang(getFrLang());
     body.classList.add("hf-fr-bg-active");
 
     function markFriendsState(open) {
