@@ -1,5 +1,11 @@
 # HaveFun_gif — Steam Theme for Millennium
 
+<img width="1916" height="1147" alt="screen1" src="https://github.com/user-attachments/assets/2807f2e8-294a-41d2-9782-01802e9855a6" />
+
+<img width="428" height="882" alt="screen2" src="https://github.com/user-attachments/assets/19529aca-e6ba-4550-b9f4-a49b767cc195" />
+
+<img width="1901" height="1150" alt="screen3" src="https://github.com/user-attachments/assets/9267b4fd-f63f-4506-9fa1-6ba413d91984" />
+
 Minimalist, GPU-friendly customizable Steam theme for **Millennium** (`steambrew.app`) by `vladhf_`.
 
 ## Features
