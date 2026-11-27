@@ -1,4 +1,4 @@
-/* HaveFun_gif v1.0.9 — Friends Window Controller */
+/* HaveFun_gif v1.0.0 — Friends Window Controller */
 (() => {
   if (!document.documentElement.classList.contains("MillenniumWindow_FriendsList")) {
     return;
@@ -183,10 +183,13 @@
         accent: "Акцент"
       }
     };
-    function applyFrLang(lang) {
+    function getFrLang() {
+      return localStorage.getItem("hf_lang") || ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en");
+    }
+    function applyFrLang(lang, persist = false) {
       const l = lang === "en" ? "en" : "ru";
       const t = FR_I18N[l];
-      localStorage.setItem("hf_lang", l);
+      if (persist) localStorage.setItem("hf_lang", l);
       btn.title = t.btnTip;
       panel.querySelector("#hf-fr-drag").title = t.dragTip;
       panel.querySelector("#hf-fr-title-txt").textContent = t.title;
@@ -207,7 +210,7 @@
       accentPicker.previousElementSibling.textContent = t.accent;
     }
     panel.querySelector("#hf-fr-lang").addEventListener("click", () => {
-      applyFrLang((localStorage.getItem("hf_lang") || "ru") === "ru" ? "en" : "ru");
+      applyFrLang(getFrLang() === "ru" ? "en" : "ru", true);
     });
 
     function hexToSoft(hex) {
@@ -352,7 +355,7 @@
   
 
     syncFromStorage();
-    applyFrLang(localStorage.getItem("hf_lang") || "ru");
+    applyFrLang(getFrLang());
     body.classList.add("hf-fr-bg-active");
 
     function markFriendsState(open) {
@@ -402,7 +405,7 @@
     document.addEventListener("visibilitychange", syncVideo);
     window.addEventListener("blur", () => currentVideo && currentVideo.pause());
     window.addEventListener("focus", syncVideo);
-    window.addEventListener("storage", () => { syncFromStorage(); applyFrLang(localStorage.getItem("hf_lang") || "ru"); });
+    window.addEventListener("storage", () => { syncFromStorage(); applyFrLang(getFrLang()); });
     window.addEventListener("keydown", (e) => {
       if (e.altKey && e.code === "KeyB") panel.classList.toggle("open");
     });

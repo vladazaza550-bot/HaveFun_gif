@@ -1,4 +1,4 @@
-/* HaveFun_gif v1.0.9 — Main Controller */
+/* HaveFun_gif v1.0.0 — Main Controller */
 (() => {
   if (!document.documentElement.classList.contains("MillenniumWindow_MainSteamWindow")) {
     return;
@@ -517,7 +517,7 @@
     panel.id = "hf-studio-panel";
     panel.innerHTML = `
       <div class="hf-header">
-        <span class="hf-title" style="display:inline-flex;align-items:center;gap:7px;">${HF_SVG} HaveFun_gif v1.0.9</span>
+        <span class="hf-title" style="display:inline-flex;align-items:center;gap:7px;">${HF_SVG} HaveFun_gif v1.0.0</span>
         <div style="display:flex;gap:5px;align-items:center;">
           <button class="hf-btn" id="hf-lang-btn" style="padding:3px 7px;font-size:10px;" title="RU / EN">RU</button>
           <button class="hf-btn" id="hf-tab-main" style="padding:3px 7px;font-size:10px;">Тема</button>
@@ -823,7 +823,7 @@
       if (on) {
         body.classList.remove("hf-pb-edit-mode");
         panel.classList.remove("open");
-        logoHud.querySelector("#hf-hud-mode-lbl").textContent = (localStorage.getItem("hf_lang") === "en") ? I18N.en.hudLogo : I18N.ru.hudLogo;
+        logoHud.querySelector("#hf-hud-mode-lbl").textContent = (getActiveLang() === "en") ? I18N.en.hudLogo : I18N.ru.hudLogo;
         logoHud.classList.add("active");
         const img = document.querySelector("img.TitleLogo");
         if (img) {
@@ -1160,6 +1160,13 @@
       }
     };
 
+    function detectDefaultLang() {
+      return (navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
+    }
+    function getActiveLang() {
+      return localStorage.getItem("hf_lang") || detectDefaultLang();
+    }
+
     function setLabelText(el, txt) {
       if (!el) return;
       for (const node of el.childNodes) {
@@ -1171,10 +1178,10 @@
       el.prepend(document.createTextNode(txt + " "));
     }
 
-    function applyLang(lang) {
+    function applyLang(lang, persist = false) {
       const l = lang === "en" ? "en" : "ru";
       const t = I18N[l];
-      localStorage.setItem("hf_lang", l);
+      if (persist) localStorage.setItem("hf_lang", l);
       const langBtn = panel.querySelector("#hf-lang-btn");
       if (langBtn) langBtn.textContent = l.toUpperCase();
       panel.querySelector("#hf-tab-main").textContent = t.tabMain;
@@ -1264,8 +1271,8 @@
     }
 
     panel.querySelector("#hf-lang-btn").addEventListener("click", () => {
-      const next = (localStorage.getItem("hf_lang") || "ru") === "ru" ? "en" : "ru";
-      applyLang(next);
+      const next = getActiveLang() === "ru" ? "en" : "ru";
+      applyLang(next, true);
     });
 
     function applyPrefs() {
@@ -1478,7 +1485,7 @@
     }, 600);
 
     applyPrefs();
-    applyLang(localStorage.getItem("hf_lang") || "ru");
+    applyLang(getActiveLang());
     arrangeTopBar();
     setTimeout(arrangeTopBar, 800);
     setTimeout(arrangeTopBar, 2000);
@@ -1536,7 +1543,7 @@
       if (on) {
         body.classList.remove("hf-logo-edit-mode");
         panel.classList.remove("open");
-        logoHud.querySelector("#hf-hud-mode-lbl").textContent = (localStorage.getItem("hf_lang") === "en") ? I18N.en.hudPb : I18N.ru.hudPb;
+        logoHud.querySelector("#hf-hud-mode-lbl").textContent = (getActiveLang() === "en") ? I18N.en.hudPb : I18N.ru.hudPb;
         logoHud.classList.add("active");
         const pb = getMainPlaybar();
         if (pb) {
