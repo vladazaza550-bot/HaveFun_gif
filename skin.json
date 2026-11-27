@@ -1,0 +1,19 @@
+{
+  "name": "HaveFun_gif",
+  "author": "vladhf_",
+  "version": "1.0.8",
+  "description": "Minimalist customizable Steam theme with fullscreen GIF/video backgrounds, 13 lightweight canvas effects, free-move game logo & play bar, per-zone colors, themed Friends window, and live JS/CSS editor (Alt+B).",
+  "UseDefaultPatches": true,
+  "Steam-WebKit": "webkit.css",
+  "github": {
+    "owner": "vladazaza550-bot",
+    "repo_name": "HaveFun_gif"
+  },
+  "tags": [
+    "Minimal",
+    "Dark",
+    "Customizable",
+    "Animated",
+    "Redesign"
+  ]
+}

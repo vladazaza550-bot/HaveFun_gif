@@ -1,0 +1,297 @@
+/* HaveFun_gif v1.0.0 — Friends & Chat UI */
+
+:root {
+  --hf-accent: #ff3b5c;
+  --hf-accent-soft: rgba(255, 59, 92, 0.22);
+  --hf-fr-fit: cover;
+  --hf-fr-zoom: 1;
+  --hf-fr-sx: 1;
+  --hf-fr-sy: 1;
+  --hf-fr-px: 50%;
+  --hf-fr-py: 50%;
+  --hf-fr-dim: 0.25;
+  --hf-fr-alpha: 0.20;
+}
+
+html.MillenniumWindow_FriendsList,
+html.MillenniumWindow_FriendsList body,
+.popup_chat_frame,
+.chat_main,
+.responsive_friends,
+.chat_main_flex,
+.friendsui-container,
+.friendsListContainer,
+.friendlist,
+.FriendsListContent,
+.FriendsListInsetShadowCtn,
+.friendListHeaderContainer,
+.currentUserContainer,
+.quickAccessFriends,
+.socialTabSearchContainer,
+.socialTabContainer,
+.FriendsListChatSection,
+.friendListFooter {
+  background: #08090d !important;
+  background-image: none !important;
+  color: #f1f5ff !important;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.statusHeaderGlow { display: none !important; }
+
+#hf-friends-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+body.hf-fr-bg-active #hf-friends-backdrop { display: block; }
+#hf-friends-backdrop img,
+#hf-friends-backdrop video {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--hf-fr-fit);
+  object-position: var(--hf-fr-px) var(--hf-fr-py);
+  transform: scale(calc(var(--hf-fr-zoom) * var(--hf-fr-sx)), calc(var(--hf-fr-zoom) * var(--hf-fr-sy)));
+  transform-origin: var(--hf-fr-px) var(--hf-fr-py);
+}
+#hf-friends-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 10, var(--hf-fr-dim));
+}
+
+html:has(body.hf-fr-bg-active),
+body.hf-fr-bg-active,
+body.hf-fr-bg-active .popup_chat_frame,
+body.hf-fr-bg-active .chat_main,
+body.hf-fr-bg-active .responsive_friends,
+body.hf-fr-bg-active .chat_main_flex,
+body.hf-fr-bg-active .friendsui-container,
+body.hf-fr-bg-active .friendsListContainer,
+body.hf-fr-bg-active .friendlist,
+body.hf-fr-bg-active .FriendsListContent,
+body.hf-fr-bg-active .FriendsListInsetShadowCtn,
+body.hf-fr-bg-active .friendListHeaderContainer,
+body.hf-fr-bg-active .currentUserContainer,
+body.hf-fr-bg-active .quickAccessFriends,
+body.hf-fr-bg-active .socialTabSearchContainer,
+body.hf-fr-bg-active .socialTabContainer,
+body.hf-fr-bg-active .friendTab,
+body.hf-fr-bg-active .friendGroup,
+body.hf-fr-bg-active .FriendsListChatSection,
+body.hf-fr-bg-active .friendListFooter {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body.hf-fr-bg-active .friendListHeaderContainer,
+body.hf-fr-bg-active .socialTabContainer {
+  background: rgba(8, 10, 15, var(--hf-fr-alpha)) !important;
+}
+
+body.hf-accent-all-text .currentUserContainer *,
+body.hf-accent-all-text .socialTabContainer *,
+body.hf-accent-all-text .friendsListSectionTitle,
+body.hf-accent-all-text .friendsListSectionTitle *,
+body.hf-accent-all-text .friendGroup,
+body.hf-accent-all-text .friendGroup *,
+body.hf-accent-all-text .ExpandPlusMinus,
+body.hf-accent-all-text .FriendsListChatSection * {
+  color: var(--hf-accent) !important;
+}
+
+body.hf-accent-all-text .friendListHeaderContainer svg,
+body.hf-accent-all-text .friendListHeaderContainer svg path,
+body.hf-accent-all-text .friendListHeaderContainer svg circle,
+body.hf-accent-all-text .friendListHeaderContainer svg ellipse,
+body.hf-accent-all-text .friendListHeaderContainer svg rect,
+body.hf-accent-all-text .socialTabSearchContainer svg,
+body.hf-accent-all-text .socialTabSearchContainer svg path,
+body.hf-accent-all-text .socialTabSearchContainer svg circle,
+body.hf-accent-all-text .socialTabSearchContainer svg ellipse,
+body.hf-accent-all-text .friendRequestButton svg circle,
+body.hf-accent-all-text .friendRequestButton svg path {
+  color: var(--hf-accent) !important;
+  fill: var(--hf-accent) !important;
+}
+
+body.hf-accent-all-text .requestsNumber {
+  color: #ffffff !important;
+}
+
+body.hf-accent-all-text .window-controls .windowControlButton svg line,
+body.hf-accent-all-text .window-controls .windowControlButton svg path,
+body.hf-accent-all-text .window-controls .windowControlButton svg rect,
+body.hf-accent-all-text .window-controls .windowControlButton svg polyline,
+body.hf-accent-all-text .window-controls .windowControlButton svg polygon,
+body.hf-accent-all-text .title-area-icon svg line,
+body.hf-accent-all-text .title-area-icon svg path,
+body.hf-accent-all-text .title-area-icon svg rect {
+  stroke: var(--hf-accent) !important;
+  fill: none !important;
+}
+
+svg.hf-logo-svg,
+svg.hf-logo-svg path {
+  fill: none !important;
+  stroke: var(--hf-accent) !important;
+}
+
+#hf-friends-btn {
+  position: fixed;
+  right: 12px;
+  bottom: 50px;
+  z-index: 99990;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(12, 15, 22, 0.80);
+  border: 1px solid var(--hf-accent);
+  color: var(--hf-accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#hf-friends-panel {
+  position: fixed;
+  right: 10px;
+  bottom: 90px;
+  z-index: 99995;
+  width: 235px;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 10px;
+  background: rgba(10, 12, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  color: #f1f5ff;
+  font-size: 11px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.15s ease;
+}
+#hf-friends-panel.open { display: flex; }
+
+#hf-friends-panel.hf-fr-ghost { opacity: 0.18 !important; }
+
+#hf-friends-panel .hf-fr-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 5px;
+  cursor: move;
+}
+#hf-friends-panel .hf-fr-head button {
+  background: transparent;
+  border: none;
+  color: #9aa4ba;
+  cursor: pointer;
+}
+#hf-friends-panel .hf-fr-row { display: flex; gap: 5px; }
+#hf-friends-panel .hf-fr-btn {
+  flex: 1;
+  padding: 5px 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5ff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#hf-friends-panel .hf-fr-btn:hover { border-color: var(--hf-accent); color: var(--hf-accent); }
+#hf-friends-panel .hf-fr-slider { display: flex; flex-direction: column; gap: 2px; color: #c7d0e2; font-size: 10px; }
+#hf-friends-panel .hf-fr-select {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5ff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  padding: 4px;
+  font-size: 10px;
+}
+
+body.hf-fr-bg-active .friendlistListContainer,
+body.hf-fr-bg-active .listContentContainer,
+body.hf-fr-bg-active .groupHeaderContainer,
+body.hf-fr-bg-active .groupName,
+body.hf-fr-bg-active .groupList,
+body.hf-fr-bg-active .FriendListInsetShadowTop,
+body.hf-fr-bg-active .FriendsListInsetShadowCtn,
+body.hf-fr-bg-active .ChatRoomListContainer,
+body.hf-fr-bg-active .chatSectionHeader,
+body.hf-fr-bg-active .friendListFooter {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+svg.hf-brand-svg,
+svg.hf-brand-svg path {
+  fill: var(--hf-accent) !important;
+  stroke: none !important;
+}
+
+#hf-friends-panel select.hf-fr-select,
+#hf-friends-panel select.hf-fr-select option {
+  background-color: #10141e !important;
+  color: #f1f5ff !important;
+}
+
+.socialTabContainer .tabLabel,
+.friendTab .tabLabel {
+  display: none !important;
+}
+
+#hf-friends-panel select.hf-fr-select {
+  color-scheme: dark !important;
+  background-color: #121622 !important;
+  color: #f1f5ff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+  padding: 5px 7px !important;
+  cursor: pointer !important;
+}
+#hf-friends-panel select.hf-fr-select option {
+  background-color: #121622 !important;
+  color: #f1f5ff !important;
+}
+
+.friendListHeaderContainer,
+.socialTabSearchContainer,
+.socialTabContainer,
+.friendGroup,
+.groupHeaderContainer,
+.groupName,
+.FriendsListContent,
+.FriendsListContent > div,
+.FriendsListContent *,
+.FriendsListChatSection,
+.chatSectionHeader,
+.friendListFooter {
+  border-top: none !important;
+  border-bottom: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+#hf-friends-backdrop {
+  background-image: url("./assets/default_bg.jpg") !important;
+  background-size: var(--hf-fr-fit, cover) !important;
+  background-position: var(--hf-fr-px, 50%) var(--hf-fr-py, 50%) !important;
+  background-repeat: no-repeat !important;
+}
+
+#hf-friends-backdrop.hf-has-custom-media { background-image: none !important; background-color: #08090d !important; }

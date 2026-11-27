@@ -1,0 +1,1848 @@
+/* HaveFun_gif v1.0.2 — Main Steam UI */
+
+:root {
+  --hf-bg: #08090d;
+  --hf-surface: rgba(16, 19, 27, 0.88);
+  --hf-surface-soft: rgba(255, 255, 255, 0.05);
+  --hf-surface-hover: rgba(255, 255, 255, 0.11);
+  --hf-border: rgba(255, 255, 255, 0.09);
+  --hf-border-strong: rgba(255, 255, 255, 0.16);
+  --hf-text: #f1f5ff;
+  --hf-text-muted: #9aa4ba;
+  --hf-accent: #ff2a4b;
+  --hf-accent-soft: rgba(255, 59, 92, 0.22);
+  --hf-accent-contrast: #ffffff;
+  --hf-radius: 14px;
+  --hf-radius-sm: 9px;
+  --hf-font: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  
+  --hf-bg-fit: cover;
+  --hf-bg-zoom: 1;
+  --hf-bg-stretch-x: 1;
+  --hf-bg-stretch-y: 1;
+  --hf-bg-pos-x: 50%;
+  --hf-bg-pos-y: 50%;
+  --hf-backdrop-dim: 0.30;
+  --hf-panel-alpha: 0.32;
+  --hf-playbar-text: #ff2a4b;
+  --hf-sidebar-text: #ff2a4b;
+  --hf-lower-text: #ff2a4b;
+}
+
+html.MillenniumWindow_MainSteamWindow,
+html.MillenniumWindow_MainSteamWindow body {
+  font-family: var(--hf-font) !important;
+  background: var(--hf-bg) !important;
+  color: var(--hf-text) !important;
+  user-select: none !important;
+}
+
+.LibraryWindowDivider,
+.LibraryWindowDivider.Sizable {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+html.MillenniumWindow_MainSteamWindow *,
+body.DesktopUI * {
+  resize: none !important;
+}
+
+#popup_target.SteamUIPopupWindow,
+.Root,
+.FocusNavigationRoot,
+.Wrapper.ForceOpaqueBackground,
+.OuterFrame,
+.ContentFrame,
+.LocalContentContainer.Library,
+.LocalContentContainer.Library > .Container,
+.MainPanel,
+.AppDetailsTransitionGroup,
+.AppDetailsMain,
+.AppDetailsMain > .Container,
+.ScrollContainer.Glassy,
+.ScrollContainer .InnerContainer,
+.LibraryHome,
+.AppDetailsOverviewPanel,
+.AppDetailsOverviewPanel > .Container,
+.AppDetailsOverviewPanel .Backdrop,
+.AppDetailsOverviewPanel .BackdropGlass {
+  background: var(--hf-bg) !important;
+  background-color: var(--hf-bg) !important;
+  background-image: none !important;
+  color: var(--hf-text) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.Glassy,
+.Backdrop,
+.BackdropGlass,
+.PlayBar,
+.PlayBar.Glassy,
+.ScrollContainer,
+.ScrollContainer.Glassy,
+.AppDetailsOverviewPanel,
+.AppDetailsOverviewPanel *,
+.AppDetailsMain,
+.TopCapsule,
+.TopCapsule * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.AppDetailsOverviewPanel .Backdrop,
+.AppDetailsOverviewPanel .BackdropGlass {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+::-webkit-scrollbar { width: 4px !important; height: 4px !important; }
+::-webkit-scrollbar-track { background: transparent !important; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16) !important; border-radius: 999px !important; }
+::-webkit-scrollbar-thumb:hover { background: var(--hf-accent) !important; }
+
+.TopBar {
+  position: relative !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 0 14px 0 12px !important;
+  box-sizing: border-box !important;
+  background: rgba(10, 12, 18, 0.85) !important;
+  border-bottom: 1px solid var(--hf-border) !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  z-index: 20 !important;
+}
+
+.TopBar > .TitleBar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.TopBar .DragArea {
+  display: block !important;
+  flex: 1 1 32px !important;
+  min-width: 32px !important;
+  height: 100% !important;
+  -webkit-app-region: drag !important;
+  pointer-events: auto !important;
+}
+
+.RootMenuBar {
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+.RootMenuBar > .RootMenuButton:not(:first-child) { display: none !important; }
+
+.SteamButton {
+  font-size: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--hf-surface-soft) !important;
+  border: 1px solid var(--hf-border) !important;
+  border-radius: 10px !important;
+  transition: all 0.15s ease !important;
+}
+.SteamButton:hover {
+  background: var(--hf-accent-soft) !important;
+  border-color: var(--hf-accent) !important;
+}
+.SteamButton .Logo {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  color: var(--hf-text) !important;
+}
+.SteamButton:hover .Logo { color: var(--hf-accent) !important; }
+
+.SuperNavBar {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  height: 48px !important;
+  padding: 0 4px !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+  z-index: 6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+}
+body.hf-header-center .SuperNavBar { justify-content: center !important; }
+
+.SuperNav {
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  height: 34px !important;
+  padding: 3px !important;
+  max-width: 100% !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--hf-border) !important;
+  border-radius: 11px !important;
+  overflow: hidden !important;
+}
+
+.SuperNav .Arrow {
+  flex: 0 0 auto !important;
+  width: 12px !important;
+  height: 12px !important;
+  padding: 6px !important;
+  border-radius: 7px !important;
+  color: var(--hf-text-muted) !important;
+}
+.SuperNav .Arrow:hover { background: var(--hf-surface-hover) !important; color: var(--hf-text) !important; }
+
+.SuperNavMenu {
+  flex: 0 1 auto !important;
+  padding: 0 10px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  transition: background-color 0.14s ease, opacity 0.14s ease !important;
+}
+
+.SuperNavMenu .MenuButton {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  color: var(--hf-text-muted) !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  padding: 0 !important;
+}
+
+.SuperNavMenu .MenuButton::before {
+  content: "" !important;
+  flex: 0 0 auto !important;
+  display: inline-block !important;
+  width: 14px !important;
+  height: 14px !important;
+  background-color: currentColor !important;
+  -webkit-mask-size: contain !important;
+  -webkit-mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+}
+.SuperNav .SuperNavMenu:nth-of-type(1) .MenuButton::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") !important;
+}
+.SuperNav .SuperNavMenu:nth-of-type(2) .MenuButton::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E") !important;
+}
+.SuperNav .SuperNavMenu:nth-of-type(3) .MenuButton::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E") !important;
+}
+.SuperNav .SuperNavMenu:nth-of-type(4) .MenuButton::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
+}
+.SuperNav .SuperNavMenu:nth-of-type(5) .MenuButton::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E") !important;
+}
+
+.SuperNavMenu:hover { background: var(--hf-surface-hover) !important; }
+.SuperNavMenu:hover .MenuButton { color: var(--hf-text) !important; }
+
+.SuperNavMenu.Selected {
+  background: var(--hf-accent) !important;
+  box-shadow: 0 2px 12px var(--hf-accent-soft) !important;
+}
+.SuperNavMenu.Selected .MenuButton { color: #090b10 !important; }
+.SuperNavMenu.Selected::after,
+.SuperNavMenu .MenuButton::after { display: none !important; }
+
+.TitleBarControls {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-right: 4px !important;
+}
+
+.AnnouncementsButton,
+.GamepadUIToggle,
+.TopBar .AccountMenu .WalletBalance {
+  display: none !important;
+}
+
+.hf-dock-btn,
+.NotificationsButton {
+  flex: 0 0 auto !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 9px !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: var(--hf-surface-soft) !important;
+  border: 1px solid var(--hf-border) !important;
+  border-radius: 9px !important;
+  color: var(--hf-text-muted) !important;
+  cursor: pointer !important;
+  -webkit-app-region: no-drag !important;
+  transition: all 0.14s ease !important;
+}
+.hf-dock-btn:hover,
+.NotificationsButton:hover {
+  background: var(--hf-surface-hover) !important;
+  border-color: var(--hf-accent) !important;
+  color: var(--hf-accent) !important;
+}
+
+.hf-dock-btn .Icon {
+  position: static !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 15px !important;
+  height: 15px !important;
+}
+.hf-dock-btn .Text,
+.hf-dock-btn .Queue {
+  position: static !important;
+  margin: 0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+.hf-dock-btn.hf-icon-only { padding: 0 7px !important; }
+.hf-dock-btn.hf-icon-only .Text,
+.hf-dock-btn.hf-icon-only .Queue { display: none !important; }
+.hf-dock-btn svg { width: 14px !important; height: 14px !important; fill: currentColor !important; }
+
+.DownloadStatus.hf-dock-btn {
+  flex: 0 5 auto !important;
+  min-width: 30px !important;
+  max-width: 155px !important;
+  overflow: hidden !important;
+}
+.DownloadStatus.hf-dock-btn .DownloadStatusContent {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+}
+.DownloadStatus.hf-dock-btn .DownloadStatusContent > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.DownloadStatus.hf-dock-btn .DownloadStatusContent img {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  border-radius: 4px !important;
+  object-fit: cover !important;
+  flex: 0 0 auto !important;
+}
+.DownloadStatus.hf-dock-btn [class*="DetailedDownloadProgress"],
+.DownloadStatus.hf-dock-btn [class*="DownloadStatus"],
+.DownloadStatus.hf-dock-btn [class*="ProgressBar"],
+.DownloadStatus.hf-dock-btn [class*="Status"],
+.DownloadStatus.hf-dock-btn [class*="Details"] {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.AccountMenu {
+  flex: 0 0 auto !important;
+  background: var(--hf-surface-soft) !important;
+  border: 1px solid var(--hf-border) !important;
+  border-radius: 999px !important;
+  padding: 2px 10px 2px 4px !important;
+  height: 30px !important;
+  transition: border-color 0.14s ease !important;
+}
+.AccountMenu:hover { border-color: var(--hf-accent) !important; }
+.AccountMenu .avatar { border-radius: 50% !important; }
+
+.WindowControls {
+  flex: 0 0 auto !important;
+  position: relative !important;
+  width: auto !important;
+  min-width: 92px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  margin-left: 4px !important;
+}
+.WindowControls .title-area {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.WindowControls .title-area-highlight,
+.WindowControls .title-area-children { display: none !important; }
+.WindowControls .title-bar-actions.window-controls {
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.window-controls .windowControlButton {
+  position: static !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 8px !important;
+  background: var(--hf-surface-soft) !important;
+  border: 1px solid var(--hf-border) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  -webkit-app-region: no-drag !important;
+  transition: background-color 0.14s ease !important;
+}
+.window-controls .windowControlButton:hover { background: var(--hf-surface-hover) !important; }
+.window-controls .closeButton:hover { background: #e83b4c !important; border-color: #e83b4c !important; }
+
+body.hf-topbar-transparent .TopBar,
+body.hf-topbar-transparent.hf-live-bg-active .TopBar {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+body.hf-topbar-transparent .SuperNav,
+body.hf-topbar-transparent .SteamButton,
+body.hf-topbar-transparent .hf-dock-btn,
+body.hf-topbar-transparent .NotificationsButton,
+body.hf-topbar-transparent .AccountMenu,
+body.hf-topbar-transparent .window-controls .windowControlButton {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.hf-topbar-transparent .SuperNavMenu.Selected {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 2px solid var(--hf-accent) !important;
+  border-radius: 0 !important;
+}
+body.hf-topbar-transparent .SuperNavMenu.Selected .MenuButton {
+  color: var(--hf-accent) !important;
+  text-shadow: 0 0 12px var(--hf-accent-soft) !important;
+}
+body.hf-topbar-transparent .SuperNavMenu:hover,
+body.hf-topbar-transparent .hf-dock-btn:hover,
+body.hf-topbar-transparent .NotificationsButton:hover,
+body.hf-topbar-transparent .SteamButton:hover,
+body.hf-topbar-transparent .window-controls .windowControlButton:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.hf-accent-all-text .SuperNavMenu .MenuButton,
+body.hf-accent-all-text .SuperNav .Arrow,
+body.hf-accent-all-text .SteamButton .Logo,
+body.hf-accent-all-text .hf-dock-btn,
+body.hf-accent-all-text .hf-dock-btn .Text,
+body.hf-accent-all-text .NotificationsButton,
+body.hf-accent-all-text .NotificationsButton svg,
+body.hf-accent-all-text .AccountMenu,
+body.hf-accent-all-text .AccountMenu span,
+body.hf-accent-all-text .AccountMenu div {
+  color: var(--hf-accent) !important;
+}
+body.hf-accent-all-text .SuperNavMenu:not(.Selected) {
+  opacity: 0.72 !important;
+}
+body.hf-accent-all-text .SuperNavMenu:not(.Selected):hover,
+body.hf-accent-all-text .SuperNavMenu.Selected {
+  opacity: 1 !important;
+}
+body.hf-accent-all-text:not(.hf-topbar-transparent) .SuperNavMenu.Selected .MenuButton {
+  color: #090b10 !important;
+}
+
+body.hf-accent-all-text .hf-dock-btn *,
+body.hf-accent-all-text .hf-dock-btn .Icon,
+body.hf-accent-all-text .hf-dock-btn svg,
+body.hf-accent-all-text .hf-dock-btn svg path,
+body.hf-accent-all-text .hf-dock-btn svg rect,
+body.hf-accent-all-text .hf-dock-btn svg circle,
+body.hf-accent-all-text .hf-dock-btn svg polygon {
+  color: var(--hf-accent) !important;
+  fill: var(--hf-accent) !important;
+}
+body.hf-accent-all-text .hf-dock-btn svg line,
+body.hf-accent-all-text .hf-dock-btn svg polyline {
+  stroke: var(--hf-accent) !important;
+}
+
+body.hf-accent-all-text .window-controls .windowControlButton svg line,
+body.hf-accent-all-text .window-controls .windowControlButton svg path,
+body.hf-accent-all-text .window-controls .windowControlButton svg rect,
+body.hf-accent-all-text .window-controls .windowControlButton svg polyline,
+body.hf-accent-all-text .window-controls .windowControlButton svg polygon {
+  stroke: var(--hf-accent) !important;
+  fill: none !important;
+}
+
+body.hf-accent-all-text .PlayBar .InnerContainer svg,
+body.hf-accent-all-text .PlayBar .InnerContainer svg path,
+body.hf-accent-all-text .PlayBar .InnerContainer svg circle,
+body.hf-accent-all-text .AppButtonsContainer .MenuButton svg,
+body.hf-accent-all-text .AppButtonsContainer .MenuButton svg path,
+body.hf-accent-all-text .FavoriteButton svg,
+body.hf-accent-all-text .FavoriteButton svg path,
+body.hf-accent-all-text .AppDetailsSectionHeader,
+body.hf-accent-all-text .AppDetailsSectionHeaderLabel {
+  color: var(--hf-accent) !important;
+  fill: var(--hf-accent) !important;
+}
+body.hf-accent-all-text .SectionHeaderContent .SectionName,
+body.hf-accent-all-text .SectionHeaderContent .SectionCount,
+body.hf-accent-all-text .LinksSection .Link {
+  color: var(--hf-accent) !important;
+  opacity: 0.85 !important;
+}
+
+.BottomBarContainer {
+  position: fixed !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  top: auto !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-height: 0 !important;
+  max-height: 14px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+}
+
+body.hf-sidebar-right .LocalContentContainer.Library > .Container {
+  flex-direction: row-reverse !important;
+}
+
+.LeftListSizableContainer {
+  width: 244px !important;
+  min-width: 244px !important;
+  max-width: 244px !important;
+  margin: 10px 0 10px 10px !important;
+  height: calc(100% - 20px) !important;
+  border-radius: 16px !important;
+  background: rgba(10, 12, 18, 0.72) !important;
+  background-image: none !important;
+  border: 1px solid var(--hf-border) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden !important;
+  transition: width 0.2s ease, min-width 0.2s ease, max-width 0.2s ease, opacity 0.2s ease, margin 0.2s ease !important;
+}
+body.hf-sidebar-right .LeftListSizableContainer {
+  margin: 10px 10px 10px 0 !important;
+}
+
+.LeftListSizableContainer > .Container,
+.LeftListSizableContainer .ReactVirtualized__Grid,
+.LeftListSizableContainer .ReactVirtualized__Grid__innerScrollContainer,
+.LeftListSizableContainer .GameListHomeAndSearch,
+.LeftListSizableContainer .Bar {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.LeftListSizableContainer .GameListHomeAndSearch,
+.LeftListSizableContainer .HomeBox,
+.LeftListSizableContainer .CollectionsButton {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.GameListHomeAndSearch {
+  padding: 10px 10px 6px 10px !important;
+  gap: 6px !important;
+  border-bottom: none !important;
+}
+
+.SearchBar,
+.SearchInput .DialogInput_Wrapper,
+.SearchInput .DialogInput,
+.AdvancedSearchButton {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  color: var(--hf-text) !important;
+  box-shadow: none !important;
+}
+.SearchInput .DialogInput:focus { border-color: var(--hf-accent) !important; }
+.AdvancedSearchButton:hover {
+  background: var(--hf-surface-hover) !important;
+  border-color: var(--hf-accent) !important;
+}
+
+.LeftListSizableContainer [role="gridcell"],
+.LeftListSizableContainer [role="gridcell"] > div,
+.LeftListSizableContainer [role="gridcell"] > div > div,
+.SectionHeaderContent {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.SectionHeaderContent {
+  padding: 8px 12px 2px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+.SectionHeaderContent .SectionName {
+  color: rgba(241, 245, 255, 0.45) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.1px !important;
+  text-transform: uppercase !important;
+}
+.SectionHeaderContent .SectionCount {
+  color: rgba(241, 245, 255, 0.30) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+.SectionRule { display: none !important; }
+
+.GameListEntryContainer {
+  border-radius: 10px !important;
+  margin: 1px 8px !important;
+  padding: 4px 10px !important;
+  font-size: 13px !important;
+  color: rgba(241, 245, 255, 0.82) !important;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease !important;
+}
+.GameListEntryContainer .GameIcon img {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+}
+.GameListEntryContainer:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  transform: translateX(3px) !important;
+}
+.Installed.Selected .GameListEntryContainer,
+.Selected > .GameListEntryContainer {
+  background: linear-gradient(90deg, var(--hf-accent-soft), transparent) !important;
+  box-shadow: inset 3px 0 0 var(--hf-accent) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.UpdatesContainer,
+.UpdatesContainer .PageableContainer,
+.UpdatesContainer .Panel,
+.LibraryHome .UpdatesContainer,
+.LibraryHome .PageableContainer,
+.LibraryHome .Panel {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.TopCapsule .ImgBlur,
+.TopCapsule .ImgBlurBackdrop { display: none !important; }
+
+body.hf-hide-gamehero .TopCapsule .HeaderBackgroundImage,
+body.hf-hide-gamehero .TopCapsule .TopGradient {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+body.hf-hide-gamehero .TopCapsule {
+  height: 36vh !important;
+  min-height: 220px !important;
+}
+
+body.hf-clean-gamepage.hf-hide-gamehero.hf-bottom-dock .TopCapsule {
+  --header-height: calc(100vh - 196px) !important;
+  height: calc(100vh - 196px) !important;
+  min-height: 320px !important;
+}
+body.hf-clean-gamepage.hf-bottom-dock .PlayBar {
+  padding: 0 24px 6px 24px !important;
+}
+body.hf-clean-gamepage.hf-bottom-dock .PlayBar .InnerContainer {
+  border-radius: 16px !important;
+  padding: 12px 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45) !important;
+}
+
+img.TitleLogo.hf-free-logo {
+  position: fixed !important;
+  z-index: 15 !important;
+  max-width: none !important;
+  max-height: none !important;
+  width: auto !important;
+  height: 110px !important;
+  margin: 0 !important;
+  transform-origin: center center !important;
+  pointer-events: auto !important;
+}
+body.hf-logo-edit-mode img.TitleLogo {
+  cursor: grab !important;
+  outline: 2px dashed var(--hf-accent) !important;
+  outline-offset: 6px !important;
+  z-index: 99990 !important;
+  pointer-events: auto !important;
+}
+body.hf-logo-edit-mode img.TitleLogo:active {
+  cursor: grabbing !important;
+}
+
+#hf-logo-hud {
+  position: fixed;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99998;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(12, 15, 22, 0.94);
+  border: 1px solid var(--hf-accent);
+  border-radius: 999px;
+  color: var(--hf-text);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+#hf-logo-hud.active { display: flex; }
+#hf-logo-hud button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hf-border-strong);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#hf-logo-hud button.hf-done {
+  background: var(--hf-accent);
+  border-color: var(--hf-accent);
+  color: #090b10;
+}
+
+.PlayBar,
+.PlayBar.Glassy {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 12px !important;
+}
+
+.PlayBar .InnerContainer {
+  background: rgba(12, 15, 22, 0.52) !important;
+  border: 1px solid var(--hf-border) !important;
+  border-radius: 14px !important;
+  padding: 10px 16px !important;
+}
+
+.PlayButtonContainer.Green .PlayButton {
+  background: var(--hf-accent) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 0 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.8px !important;
+  box-shadow: 0 6px 20px var(--hf-accent-soft) !important;
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+.PlayButtonContainer.Green .PlayButton:hover {
+  filter: brightness(1.12) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+.PlayButtonContainer.Green .PlayButton svg,
+.PlayButtonContainer.Green .PlayButton .ButtonText {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.AppButtonsContainer .MenuButton {
+  background: var(--hf-surface-soft) !important;
+  border: 1px solid var(--hf-border) !important;
+  border-radius: 10px !important;
+}
+.AppButtonsContainer .MenuButton:hover { border-color: var(--hf-accent) !important; }
+.FavoriteButton.Favorited svg { fill: var(--hf-accent) !important; color: var(--hf-accent) !important; }
+
+.LinksSection .AppDetailsSectionContainer {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 24px !important;
+}
+.LinksSection .Link {
+  color: rgba(241, 245, 255, 0.65) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  transition: color 0.14s ease !important;
+}
+.LinksSection .Link:hover { color: #ffffff !important; }
+
+body.hf-clean-gamepage .RightColumn,
+body.hf-clean-gamepage .ActivityFeedContainer,
+body.hf-clean-gamepage .CommunityContentContainer,
+body.hf-clean-gamepage .DLCSection,
+body.hf-clean-gamepage .WorkshopSection,
+body.hf-clean-gamepage .ScreenshotsSection {
+  display: none !important;
+}
+
+.AppDetailsSectionContainer,
+.PartnerEventTextOnly_Container,
+.PartnerEventLargeImage_Container,
+.PartnerEventMediumImage_Container,
+.PartnerEventLargeUpdate,
+.PartnerEventFeatured,
+.PostTextEntry {
+  background: rgba(12, 15, 22, 0.55) !important;
+  background-image: none !important;
+  border: 1px solid var(--hf-border) !important;
+  border-radius: var(--hf-radius) !important;
+  box-shadow: none !important;
+}
+.PartnerEventFeaturedHeader {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  color: var(--hf-accent) !important;
+  padding-left: 4px !important;
+}
+.LeftSideMajorUpdateBar { display: none !important; width: 0 !important; }
+.PartnerEventTypeUpdate { color: var(--hf-accent) !important; }
+
+.DialogButton,
+button.DialogButton {
+  background: var(--hf-surface-soft) !important;
+  color: var(--hf-text) !important;
+  border: 1px solid var(--hf-border) !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+.DialogButton:hover,
+button.DialogButton:hover {
+  background: var(--hf-surface-hover) !important;
+  border-color: var(--hf-accent) !important;
+}
+
+#hf-live-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+body.hf-live-bg-active #hf-live-backdrop { display: block; }
+
+#hf-live-backdrop img,
+#hf-live-backdrop video {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--hf-bg-fit);
+  object-position: var(--hf-bg-pos-x) var(--hf-bg-pos-y);
+  transform: scale(calc(var(--hf-bg-zoom) * var(--hf-bg-stretch-x)), calc(var(--hf-bg-zoom) * var(--hf-bg-stretch-y)));
+  transform-origin: var(--hf-bg-pos-x) var(--hf-bg-pos-y);
+  filter: none !important;
+}
+
+#hf-live-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 10, var(--hf-backdrop-dim));
+}
+
+html:has(body.hf-live-bg-active),
+body.hf-live-bg-active,
+body.hf-live-bg-active #popup_target.SteamUIPopupWindow,
+body.hf-live-bg-active .Root,
+body.hf-live-bg-active .FocusNavigationRoot,
+body.hf-live-bg-active .Wrapper.ForceOpaqueBackground,
+body.hf-live-bg-active .OuterFrame,
+body.hf-live-bg-active .ContentFrame,
+body.hf-live-bg-active .LocalContentContainer.Library,
+body.hf-live-bg-active .LocalContentContainer.Library > .Container,
+body.hf-live-bg-active .MainPanel,
+body.hf-live-bg-active .AppDetailsTransitionGroup,
+body.hf-live-bg-active .AppDetailsMain,
+body.hf-live-bg-active .AppDetailsMain > .Container,
+body.hf-live-bg-active .ScrollContainer.Glassy,
+body.hf-live-bg-active .ScrollContainer .InnerContainer,
+body.hf-live-bg-active .LibraryHome,
+body.hf-live-bg-active .AppDetailsOverviewPanel,
+body.hf-live-bg-active .AppDetailsOverviewPanel > .Container,
+body.hf-live-bg-active .AppDetailsOverviewPanel .Backdrop,
+body.hf-live-bg-active .AppDetailsOverviewPanel .BackdropGlass,
+body.hf-live-bg-active .ColumnContainer,
+body.hf-live-bg-active .LeftColumn,
+body.hf-live-bg-active .RightColumn,
+body.hf-live-bg-active .AppDetailsSection {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.hf-live-bg-active .TopBar,
+body.hf-live-bg-active .LeftListSizableContainer,
+body.hf-live-bg-active .PlayBar .InnerContainer,
+body.hf-live-bg-active .AppDetailsSectionContainer {
+  background: rgba(8, 10, 15, var(--hf-panel-alpha)) !important;
+}
+
+#hf-studio-panel {
+  position: fixed;
+  right: 16px;
+  top: 56px;
+  z-index: 99999;
+  width: 316px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 14px;
+  background: rgba(12, 15, 22, 0.96);
+  border: 1px solid var(--hf-border-strong);
+  border-radius: 14px;
+  color: var(--hf-text);
+  font-size: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+#hf-studio-panel.open { display: flex; }
+
+#hf-studio-panel .hf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hf-border);
+}
+#hf-studio-panel .hf-title { font-size: 13px; font-weight: 700; }
+#hf-studio-panel .hf-close { background: transparent; border: none; color: var(--hf-text-muted); cursor: pointer; font-size: 15px; }
+#hf-studio-panel .hf-close:hover { color: var(--hf-text); }
+#hf-studio-panel .hf-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--hf-text-muted); margin-top: 3px; }
+#hf-studio-panel .hf-row { display: flex; gap: 6px; }
+#hf-studio-panel button.hf-btn {
+  flex: 1;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--hf-text);
+  border: 1px solid var(--hf-border-strong);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#hf-studio-panel button.hf-btn:hover { border-color: var(--hf-accent); color: var(--hf-accent); }
+#hf-studio-panel label.hf-slider { display: flex; flex-direction: column; gap: 3px; color: var(--hf-text-muted); font-size: 11px; }
+#hf-studio-panel label.hf-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+#hf-studio-panel select.hf-select,
+#hf-studio-panel input[type="color"] {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--hf-text);
+  border: 1px solid var(--hf-border-strong);
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: 12px;
+}
+
+body.hf-live-bg-active .LinksSection .AppDetailsSectionContainer,
+.LinksSection .AppDetailsSectionContainer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body.hf-live-bg-active .AppDetailsSectionContainer > div,
+body.hf-live-bg-active .AppDetailsSectionContainer .Badge,
+body.hf-live-bg-active .AppDetailsSectionContainer .BadgeContainer,
+body.hf-live-bg-active .AppDetailsSectionContainer .PostTextEntry,
+body.hf-live-bg-active .ActivityFeedContainer .PostTextEntry,
+body.hf-live-bg-active .PartnerEventTextOnly_Container,
+body.hf-live-bg-active .PartnerEventLargeImage_Container,
+body.hf-live-bg-active .PartnerEventMediumImage_Container,
+body.hf-live-bg-active .PartnerEventLargeUpdate,
+body.hf-live-bg-active .PartnerEventFeatured {
+  background: rgba(8, 10, 15, var(--hf-panel-alpha)) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.LeftListSizableContainer > .Container {
+  padding-top: 8px !important;
+}
+
+body.hf-accent-all-text .LeftListSizableContainer .DialogDropDown,
+body.hf-accent-all-text .LeftListSizableContainer .DialogDropDown *,
+body.hf-accent-all-text .LeftListSizableContainer .SearchBar *,
+body.hf-accent-all-text .LeftListSizableContainer .AdvancedSearchButton svg,
+body.hf-accent-all-text .LeftListSizableContainer .AdvancedSearchButton svg path,
+body.hf-accent-all-text .LeftListSizableContainer .AdvancedSearchButton svg line,
+body.hf-accent-all-text .LeftListSizableContainer .DialogInput_Wrapper svg {
+  color: var(--hf-accent) !important;
+}
+body.hf-accent-all-text .LeftListSizableContainer .DialogDropDown svg path,
+body.hf-accent-all-text .LeftListSizableContainer .AdvancedSearchButton svg path {
+  fill: var(--hf-accent) !important;
+}
+
+body.hf-accent-all-text .LeftListSizableContainer svg circle,
+body.hf-accent-all-text .LeftListSizableContainer svg line,
+body.hf-accent-all-text .LeftListSizableContainer svg polyline {
+  stroke: var(--hf-accent) !important;
+}
+body.hf-accent-all-text .LeftListSizableContainer svg polygon {
+  fill: var(--hf-accent) !important;
+}
+
+body.hf-accent-all-text .PlayBar .InnerContainer,
+body.hf-accent-all-text .PlayBar .InnerContainer div,
+body.hf-accent-all-text .PlayBar .InnerContainer span,
+body.hf-accent-all-text .LinksSection,
+body.hf-accent-all-text .LinksSection a,
+body.hf-accent-all-text .LinksSection span,
+body.hf-accent-all-text .LinksSection div {
+  color: var(--hf-accent) !important;
+}
+
+body.hf-accent-all-text .PlayButtonContainer.Green .PlayButton,
+body.hf-accent-all-text .PlayButtonContainer.Green .PlayButton * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+body.hf-live-bg-active .ActivityFeedContainer .AppDetailsSectionContainer,
+.ActivityFeedContainer .AppDetailsSectionContainer {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body.hf-live-bg-active .PartnerEventFeatured,
+body.hf-live-bg-active .PartnerEventLargeUpdate,
+body.hf-live-bg-active .PartnerEventTextOnly_Container,
+body.hf-live-bg-active .PartnerEventLargeImage_Container,
+body.hf-live-bg-active .PartnerEventMediumImage_Container {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  overflow: hidden !important;
+}
+body.hf-live-bg-active .PartnerEventFeatured > div {
+  border: none !important;
+  background: transparent !important;
+}
+
+.URLBarReplacement,
+.URLBar,
+.URLBarText {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+body.hf-accent-all-text .LinksSection svg,
+body.hf-accent-all-text .LinksSection svg circle,
+body.hf-accent-all-text .LinksSection svg path,
+body.hf-accent-all-text .LinksSection svg rect,
+body.hf-accent-all-text .LinksSection button {
+  color: var(--hf-accent) !important;
+  fill: var(--hf-accent) !important;
+}
+
+.FriendsButton.hf-friends-float {
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 14px !important;
+  z-index: 9000 !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  display: inline-flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  background: rgba(12, 15, 22, 0.82) !important;
+  border: 1px solid var(--hf-accent) !important;
+  border-radius: 999px !important;
+  color: var(--hf-accent) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 12px var(--hf-accent-soft) !important;
+  cursor: pointer !important;
+  -webkit-app-region: no-drag !important;
+  transition: transform 0.14s ease, background-color 0.14s ease !important;
+}
+.FriendsButton.hf-friends-float:hover {
+  background: var(--hf-accent) !important;
+  color: #090b10 !important;
+  transform: translateY(-2px) !important;
+}
+.FriendsButton.hf-friends-float .Text {
+  display: inline-block !important;
+  position: static !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+.FriendsButton.hf-friends-float .Icon {
+  position: static !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.FriendsButton.hf-friends-float svg,
+.FriendsButton.hf-friends-float svg path {
+  width: 15px !important;
+  height: 15px !important;
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+svg.hf-logo-svg,
+svg.hf-logo-svg path,
+body.hf-accent-all-text svg.hf-logo-svg,
+body.hf-accent-all-text svg.hf-logo-svg path {
+  fill: none !important;
+  stroke: var(--hf-accent) !important;
+}
+
+.PlayButtonContainer.Green > *,
+.PlayButtonContainer.Green .ButtonChild,
+.PlayButtonContainer.Green [role="button"],
+.ActionSection .PlayButtonContainer.Green button,
+.ActionSection .PlayButtonContainer.Green div[class*="Menu"],
+.ActionSection .PlayButtonContainer.Green div[class*="Arrow"],
+.ActionSection .PlayButtonContainer.Green div[class*="Drop"] {
+  background: var(--hf-accent) !important;
+  background-color: var(--hf-accent) !important;
+  background-image: none !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+.PlayButtonContainer.Green {
+  gap: 6px !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+body.hf-sidebar-collapsed .LeftListSizableContainer {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+body.hf-pure-glass .LeftListSizableContainer,
+body.hf-pure-glass .PlayBar .InnerContainer,
+body.hf-pure-glass .AppDetailsSectionContainer,
+body.hf-pure-glass .PartnerEventFeatured,
+body.hf-pure-glass .PartnerEventLargeUpdate,
+body.hf-pure-glass .PartnerEventTextOnly_Container,
+body.hf-pure-glass .PartnerEventLargeImage_Container,
+body.hf-pure-glass .PartnerEventMediumImage_Container,
+body.hf-pure-glass .PostTextEntry {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#hf-studio-panel textarea.hf-codearea {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(6, 8, 13, 0.9);
+  color: #e6f0ff;
+  border: 1px solid var(--hf-border-strong);
+  border-radius: 8px;
+  padding: 8px;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  user-select: text !important;
+  resize: vertical !important;
+}
+#hf-studio-panel textarea.hf-codearea:focus {
+  outline: none;
+  border-color: var(--hf-accent);
+}
+
+svg.hf-brand-svg,
+svg.hf-brand-svg path,
+body.hf-accent-all-text svg.hf-brand-svg,
+body.hf-accent-all-text svg.hf-brand-svg path {
+  fill: var(--hf-accent) !important;
+  stroke: none !important;
+}
+
+body.hf-accent-all-text .LeftListSizableContainer button svg path,
+body.hf-accent-all-text .LeftListSizableContainer [role="button"] svg path,
+body.hf-accent-all-text .LeftListSizableContainer .SVGIcon_ReadyToPlay path,
+body.hf-accent-all-text .LeftListSizableContainer svg path.playTriangle {
+  fill: var(--hf-accent) !important;
+}
+
+body.hf-accent-all-text .PlayBar .InnerContainer,
+body.hf-accent-all-text .PlayBar .InnerContainer div,
+body.hf-accent-all-text .PlayBar .InnerContainer span {
+  color: var(--hf-playbar-text) !important;
+}
+
+body.hf-accent-all-text .PlayBar .InnerContainer svg,
+body.hf-accent-all-text .PlayBar .InnerContainer svg path,
+body.hf-accent-all-text .PlayBar .InnerContainer svg circle {
+  color: var(--hf-accent) !important;
+  fill: var(--hf-accent) !important;
+}
+
+body.hf-accent-all-text .PlayButtonContainer.Green .PlayButton,
+body.hf-accent-all-text .PlayButtonContainer.Green .PlayButton * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+body.hf-live-bg-active .LinksSection,
+body.hf-live-bg-active .LinksSection > div,
+body.hf-live-bg-active .LinksSection .AppDetailsSectionContainer,
+.LinksSection,
+.LinksSection > div,
+.LinksSection .AppDetailsSectionContainer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.PartnerEventFeaturedHeader {
+  padding: 12px 16px 4px 16px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+}
+.AppDetailsSectionHeaderLabel {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.9px !important;
+  padding-bottom: 4px !important;
+}
+body.hf-accent-all-text .RightColumn .AppDetailsSectionContainer,
+body.hf-accent-all-text .RightColumn .AppDetailsSectionContainer span,
+body.hf-accent-all-text .RightColumn .AppDetailsSectionContainer div {
+  color: var(--hf-playbar-text) !important;
+}
+
+body.hf-pure-glass.hf-live-bg-active .LeftListSizableContainer,
+body.hf-pure-glass.hf-live-bg-active .PlayBar .InnerContainer,
+body.hf-clean-gamepage.hf-bottom-dock.hf-pure-glass .PlayBar .InnerContainer,
+body.hf-pure-glass.hf-live-bg-active .AppDetailsSectionContainer,
+body.hf-pure-glass.hf-live-bg-active .PartnerEventFeatured,
+body.hf-pure-glass.hf-live-bg-active .PartnerEventLargeUpdate,
+body.hf-pure-glass.hf-live-bg-active .PartnerEventTextOnly_Container,
+body.hf-pure-glass.hf-live-bg-active .PartnerEventLargeImage_Container,
+body.hf-pure-glass.hf-live-bg-active .PartnerEventMediumImage_Container,
+body.hf-pure-glass.hf-live-bg-active .PostTextEntry {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#hf-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+}
+
+.LeftListSizableContainer .GameListEntryContainer,
+.LeftListSizableContainer .GameListEntryContainer span,
+.LeftListSizableContainer .GameListEntryContainer div,
+body.hf-accent-all-text .SectionHeaderContent .SectionName,
+body.hf-accent-all-text .SectionHeaderContent .SectionCount,
+body.hf-accent-all-text .LeftListSizableContainer .DialogDropDown,
+body.hf-accent-all-text .LeftListSizableContainer .DialogDropDown span {
+  color: var(--hf-sidebar-text) !important;
+}
+
+.PlayBar .InnerContainer,
+.PlayBar .InnerContainer div,
+.PlayBar .InnerContainer span,
+body.hf-accent-all-text .PlayBar .InnerContainer,
+body.hf-accent-all-text .PlayBar .InnerContainer div,
+body.hf-accent-all-text .PlayBar .InnerContainer span {
+  color: var(--hf-playbar-text) !important;
+}
+
+.ColumnContainer .AppDetailsSectionContainer,
+.ColumnContainer .AppDetailsSectionContainer span,
+.ColumnContainer .AppDetailsSectionContainer div,
+.ColumnContainer .PartnerEventFeatured,
+.ColumnContainer .PartnerEventFeatured div,
+.ColumnContainer .PartnerEventFeatured span,
+.ColumnContainer .PartnerEventLargeUpdate div,
+.ColumnContainer .PartnerEventLargeUpdate span,
+.ColumnContainer .PartnerEventTextOnly_Container div,
+.ColumnContainer .PartnerEventLargeImage_Container div,
+.ColumnContainer .PartnerEventMediumImage_Container div,
+body.hf-accent-all-text .RightColumn .AppDetailsSectionContainer,
+body.hf-accent-all-text .RightColumn .AppDetailsSectionContainer span,
+body.hf-accent-all-text .RightColumn .AppDetailsSectionContainer div {
+  color: var(--hf-lower-text) !important;
+}
+
+.PlayButtonContainer.Green .PlayButton,
+.PlayButtonContainer.Green .PlayButton *,
+body.hf-accent-all-text .PlayButtonContainer.Green .PlayButton,
+body.hf-accent-all-text .PlayButtonContainer.Green .PlayButton *,
+.PlayButtonContainer.Green .ButtonChild,
+.PlayButtonContainer.Green .ButtonChild * {
+  color: var(--hf-accent-contrast) !important;
+  fill: var(--hf-accent-contrast) !important;
+}
+
+svg.hf-logo-svg,
+svg.hf-logo-svg path,
+svg.hf-logo-svg rect,
+svg.hf-logo-svg line,
+svg.hf-logo-svg circle,
+body.hf-accent-all-text svg.hf-logo-svg,
+body.hf-accent-all-text svg.hf-logo-svg path,
+body.hf-accent-all-text svg.hf-logo-svg rect,
+body.hf-accent-all-text svg.hf-logo-svg line,
+body.hf-accent-all-text svg.hf-logo-svg circle {
+  fill: none !important;
+  stroke: var(--hf-accent) !important;
+}
+
+#hf-studio-panel select.hf-select {
+  background-color: #10141e !important;
+  color: #f1f5ff !important;
+}
+#hf-studio-panel select.hf-select option {
+  background-color: #10141e !important;
+  color: #f1f5ff !important;
+}
+
+.ColumnContainer,
+.ColumnContainer *,
+.ColumnContainer button,
+.ColumnContainer .DialogButton,
+.ColumnContainer .AppDetailsSectionHeader,
+.ColumnContainer .AppDetailsSectionHeaderLabel,
+.ColumnContainer .PartnerEventFeaturedHeader,
+.ColumnContainer .PostTextEntry,
+.ColumnContainer .PostTextEntry *,
+.ColumnContainer input,
+.ColumnContainer textarea,
+.ColumnContainer input::placeholder,
+.ColumnContainer textarea::placeholder {
+  color: var(--hf-lower-text) !important;
+}
+.ColumnContainer svg,
+.ColumnContainer svg path,
+.ColumnContainer svg circle,
+.ColumnContainer svg rect,
+.ColumnContainer svg polygon {
+  fill: var(--hf-lower-text) !important;
+  color: var(--hf-lower-text) !important;
+}
+
+body.hf-clean-gamepage .LinksSection {
+  display: none !important;
+}
+
+#hf-studio-panel select.hf-select {
+  color-scheme: dark !important;
+  background-color: #121622 !important;
+  color: #f1f5ff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+  padding: 6px 8px !important;
+  cursor: pointer !important;
+}
+#hf-studio-panel select.hf-select:hover,
+#hf-studio-panel select.hf-select:focus {
+  border-color: var(--hf-accent) !important;
+  outline: none !important;
+}
+#hf-studio-panel select.hf-select option {
+  background-color: #121622 !important;
+  color: #f1f5ff !important;
+}
+
+.TopCapsule,
+.TopCapsule .BoxSizerContainer,
+.TopCapsule .BoxSizerValidRegion,
+.TopCapsule .BoxSizer,
+.TopCapsule .TitleImageContainer {
+  overflow: visible !important;
+}
+
+img.TitleLogo.hf-free-logo {
+  transform: translate(-50%, -50%) scale(var(--hf-logo-scale, 1)) !important;
+}
+
+body.hf-hide-gamelogo img.TitleLogo,
+body.hf-hide-gamelogo .TitleImageContainer {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@keyframes hfLogoFloat {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -12px; }
+}
+@keyframes hfLogoPulse {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px var(--hf-accent-soft)); }
+  50% { opacity: 0.88; filter: drop-shadow(0 0 22px var(--hf-accent)); }
+}
+@keyframes hfLogoGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px var(--hf-accent)) drop-shadow(0 0 14px var(--hf-accent-soft)); }
+  50% { filter: drop-shadow(0 0 18px var(--hf-accent)) drop-shadow(0 0 34px var(--hf-accent)); }
+}
+@keyframes hfLogoGlitch {
+  0%, 92%, 100% { filter: none; margin-left: 0px; }
+  93% { filter: drop-shadow(3px 0 0 #ff0055) drop-shadow(-3px 0 0 #00f0ff); margin-left: 2px; }
+  95% { filter: drop-shadow(-3px 0 0 #ff0055) drop-shadow(3px 0 0 #00f0ff); margin-left: -2px; }
+  97% { filter: drop-shadow(2px 0 0 var(--hf-accent)); margin-left: 1px; }
+}
+@keyframes hfLogoSway {
+  0%, 100% { rotate: -2.2deg; }
+  50% { rotate: 2.2deg; }
+}
+@keyframes hfLogoRgb {
+  0% { filter: hue-rotate(0deg) drop-shadow(0 0 12px rgba(255,255,255,0.25)); }
+  100% { filter: hue-rotate(360deg) drop-shadow(0 0 12px rgba(255,255,255,0.25)); }
+}
+@keyframes hfLogoShimmer {
+  0%, 100% { filter: brightness(1); opacity: 1; }
+  50% { filter: brightness(1.38) contrast(1.08); opacity: 0.92; }
+}
+
+body[data-hf-logo-anim="float"] img.TitleLogo { animation: hfLogoFloat 3.4s ease-in-out infinite !important; }
+body[data-hf-logo-anim="pulse"] img.TitleLogo { animation: hfLogoPulse 2.6s ease-in-out infinite !important; }
+body[data-hf-logo-anim="glow"] img.TitleLogo { animation: hfLogoGlow 2.4s ease-in-out infinite !important; }
+body[data-hf-logo-anim="glitch"] img.TitleLogo { animation: hfLogoGlitch 3.2s steps(1, end) infinite !important; }
+body[data-hf-logo-anim="sway"] img.TitleLogo { animation: hfLogoSway 4s ease-in-out infinite !important; }
+body[data-hf-logo-anim="rgb"] img.TitleLogo { animation: hfLogoRgb 5s linear infinite !important; }
+body[data-hf-logo-anim="shimmer"] img.TitleLogo { animation: hfLogoShimmer 2.8s ease-in-out infinite !important; }
+
+:root {
+  --hf-logo-anim-speed: 2.4s;
+  --hf-logo-anim-power: 1;
+  --hf-accent-halo: 0 1px 3px rgba(0, 0, 0, 0.94), 0 0 8px rgba(0, 0, 0, 0.68);
+  --hf-playbar-halo: 0 1px 3px rgba(0, 0, 0, 0.94), 0 0 8px rgba(0, 0, 0, 0.68);
+  --hf-sidebar-halo: 0 1px 3px rgba(0, 0, 0, 0.94), 0 0 8px rgba(0, 0, 0, 0.68);
+  --hf-lower-halo: 0 1px 3px rgba(0, 0, 0, 0.94), 0 0 8px rgba(0, 0, 0, 0.68);
+}
+
+#hf-live-backdrop {
+  background-image: url("./assets/default_bg.jpg") !important;
+  background-size: var(--hf-bg-fit, cover) !important;
+  background-position: var(--hf-bg-pos-x, 50%) var(--hf-bg-pos-y, 50%) !important;
+  background-repeat: no-repeat !important;
+}
+
+.TopCapsule .HeaderBackgroundImage,
+.TopCapsule .TopGradient {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.hf-text-halo .SuperNavMenu .MenuButton,
+body.hf-text-halo .hf-dock-btn .Text,
+body.hf-text-halo .AccountMenu span,
+body.hf-text-halo .AccountMenu div {
+  font-weight: 700 !important;
+  text-shadow: var(--hf-accent-halo) !important;
+}
+body.hf-text-halo .PlayBar .InnerContainer,
+body.hf-text-halo .PlayBar .InnerContainer div,
+body.hf-text-halo .PlayBar .InnerContainer span {
+  font-weight: 600 !important;
+  text-shadow: var(--hf-playbar-halo) !important;
+}
+body.hf-text-halo .LeftListSizableContainer .GameListEntryContainer,
+body.hf-text-halo .SectionHeaderContent .SectionName,
+body.hf-text-halo .SectionHeaderContent .SectionCount {
+  text-shadow: var(--hf-sidebar-halo) !important;
+}
+body.hf-text-halo .ColumnContainer,
+body.hf-text-halo .ColumnContainer div,
+body.hf-text-halo .ColumnContainer span,
+body.hf-text-halo .LinksSection a {
+  text-shadow: var(--hf-lower-halo) !important;
+}
+body.hf-text-halo .PlayButtonContainer.Green .PlayButton,
+body.hf-text-halo .PlayButtonContainer.Green .PlayButton * {
+  text-shadow: none !important;
+}
+
+@keyframes hfLogoFloatV2 {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: calc(-18px * var(--hf-logo-anim-power, 1)); }
+}
+@keyframes hfLogoPulseV2 {
+  0%, 100% {
+    scale: 1;
+    filter: drop-shadow(0 0 calc(8px * var(--hf-logo-anim-power, 1)) var(--hf-accent-soft));
+  }
+  50% {
+    scale: calc(1 + 0.10 * var(--hf-logo-anim-power, 1));
+    filter: drop-shadow(0 0 calc(26px * var(--hf-logo-anim-power, 1)) var(--hf-accent)) brightness(1.18);
+  }
+}
+@keyframes hfLogoGlowV2 {
+  0%, 100% { filter: drop-shadow(0 0 calc(8px * var(--hf-logo-anim-power, 1)) var(--hf-accent)); }
+  50% { filter: drop-shadow(0 0 calc(24px * var(--hf-logo-anim-power, 1)) var(--hf-accent)) drop-shadow(0 0 calc(44px * var(--hf-logo-anim-power, 1)) var(--hf-accent)); }
+}
+@keyframes hfLogoGlitchV2 {
+  0%, 88%, 100% { filter: none; margin-left: 0px; }
+  89% { filter: drop-shadow(calc(4px * var(--hf-logo-anim-power, 1)) 0 0 #ff0055) drop-shadow(calc(-4px * var(--hf-logo-anim-power, 1)) 0 0 #00f0ff); margin-left: calc(3px * var(--hf-logo-anim-power, 1)); }
+  92% { filter: drop-shadow(calc(-4px * var(--hf-logo-anim-power, 1)) 0 0 #ff0055) drop-shadow(calc(4px * var(--hf-logo-anim-power, 1)) 0 0 #00f0ff); margin-left: calc(-3px * var(--hf-logo-anim-power, 1)); }
+  95% { filter: drop-shadow(calc(3px * var(--hf-logo-anim-power, 1)) 0 0 var(--hf-accent)); margin-left: 2px; }
+}
+@keyframes hfLogoSwayV2 {
+  0%, 100% { rotate: calc(-4deg * var(--hf-logo-anim-power, 1)); }
+  50% { rotate: calc(4deg * var(--hf-logo-anim-power, 1)); }
+}
+
+@keyframes hfLogoRgbV2 {
+  0% { filter: sepia(1) saturate(calc(4.5 * var(--hf-logo-anim-power, 1))) hue-rotate(0deg) drop-shadow(0 0 12px rgba(255,255,255,0.28)); }
+  100% { filter: sepia(1) saturate(calc(4.5 * var(--hf-logo-anim-power, 1))) hue-rotate(360deg) drop-shadow(0 0 12px rgba(255,255,255,0.28)); }
+}
+@keyframes hfLogoShimmerV2 {
+  0%, 100% { filter: brightness(1); opacity: 1; }
+  50% { filter: brightness(calc(1 + 0.55 * var(--hf-logo-anim-power, 1))) contrast(1.12); opacity: 0.86; }
+}
+
+body[data-hf-logo-anim="float"] img.TitleLogo { animation: hfLogoFloatV2 var(--hf-logo-anim-speed, 2.4s) ease-in-out infinite !important; }
+body[data-hf-logo-anim="pulse"] img.TitleLogo { animation: hfLogoPulseV2 var(--hf-logo-anim-speed, 2.4s) ease-in-out infinite !important; }
+body[data-hf-logo-anim="glow"] img.TitleLogo { animation: hfLogoGlowV2 var(--hf-logo-anim-speed, 2.4s) ease-in-out infinite !important; }
+body[data-hf-logo-anim="glitch"] img.TitleLogo { animation: hfLogoGlitchV2 var(--hf-logo-anim-speed, 2.4s) steps(1, end) infinite !important; }
+body[data-hf-logo-anim="sway"] img.TitleLogo { animation: hfLogoSwayV2 var(--hf-logo-anim-speed, 2.4s) ease-in-out infinite !important; }
+body[data-hf-logo-anim="rgb"] img.TitleLogo { animation: hfLogoRgbV2 var(--hf-logo-anim-speed, 2.4s) linear infinite !important; }
+body[data-hf-logo-anim="shimmer"] img.TitleLogo { animation: hfLogoShimmerV2 var(--hf-logo-anim-speed, 2.4s) ease-in-out infinite !important; }
+
+:root {
+  --hf-text-halo-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 6px rgba(0, 0, 0, 0.55);
+  --hf-icon-halo-filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.7));
+}
+
+body.hf-text-halo .SuperNavMenu .MenuButton,
+body.hf-text-halo .hf-dock-btn .Text,
+body.hf-text-halo .AccountMenu span,
+body.hf-text-halo .AccountMenu div,
+body.hf-text-halo .PlayBar .InnerContainer,
+body.hf-text-halo .PlayBar .InnerContainer div,
+body.hf-text-halo .PlayBar .InnerContainer span,
+body.hf-text-halo .LeftListSizableContainer .GameListEntryContainer,
+body.hf-text-halo .SectionHeaderContent .SectionName,
+body.hf-text-halo .SectionHeaderContent .SectionCount,
+body.hf-text-halo .ColumnContainer,
+body.hf-text-halo .ColumnContainer div,
+body.hf-text-halo .ColumnContainer span,
+body.hf-text-halo .LinksSection a {
+  text-shadow: var(--hf-text-halo-shadow) !important;
+}
+body.hf-text-halo .TopBar svg,
+body.hf-text-halo .PlayBar .InnerContainer svg,
+body.hf-text-halo .LeftListSizableContainer svg,
+body.hf-text-halo .LinksSection svg,
+body.hf-text-halo .ColumnContainer svg {
+  filter: var(--hf-icon-halo-filter) !important;
+}
+body.hf-text-halo .PlayButtonContainer.Green .PlayButton,
+body.hf-text-halo .PlayButtonContainer.Green .PlayButton * {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+.FriendsButton.hf-friends-float .Icon svg,
+.FriendsButton.hf-friends-float .Icon svg path,
+.FriendsButton.hf-friends-float .Icon svg circle {
+  fill: var(--hf-accent) !important;
+  color: var(--hf-accent) !important;
+}
+.FriendsButton.hf-friends-float:hover .Icon svg,
+.FriendsButton.hf-friends-float:hover .Icon svg path {
+  fill: var(--hf-accent-contrast) !important;
+}
+
+body.hf-play-only .PlayBar .InnerContainer {
+  width: fit-content !important;
+  margin: 0 auto !important;
+  padding: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  justify-content: center !important;
+}
+body.hf-play-only .PlayBar .StatusAndStats,
+body.hf-play-only .PlayBar .AppButtonsContainer,
+body.hf-play-only .PlayBar .GameStatsSection {
+  display: none !important;
+}
+body.hf-play-only .PlayButtonContainer.Green .PlayButton {
+  padding: 0 38px !important;
+  height: 46px !important;
+  font-size: 15px !important;
+}
+
+.PlayBar.hf-free-playbar {
+  position: fixed !important;
+  z-index: 16 !important;
+  width: max-content !important;
+  transform: translate(-50%, -50%) scale(var(--hf-pb-scale, 1)) !important;
+  transform-origin: center center !important;
+  margin: 0 !important;
+}
+body.hf-pb-edit-mode .AppDetailsOverviewPanel .PlayBar {
+  cursor: grab !important;
+  outline: 2px dashed var(--hf-accent) !important;
+  outline-offset: 6px !important;
+  z-index: 99990 !important;
+}
+body.hf-pb-edit-mode .AppDetailsOverviewPanel .PlayBar:active {
+  cursor: grabbing !important;
+}
+
+.PlayButtonContainer .PlayButton,
+.PlayButtonContainer > *,
+.PlayButtonContainer .ButtonChild,
+.PlayButtonContainer [role="button"],
+.ActionSection .PlayButtonContainer button {
+  background: var(--hf-accent) !important;
+  background-color: var(--hf-accent) !important;
+  background-image: none !important;
+  border-radius: 999px !important;
+  color: var(--hf-accent-contrast) !important;
+  border: none !important;
+  box-shadow: 0 6px 20px var(--hf-accent-soft) !important;
+}
+.PlayButtonContainer .PlayButton *,
+.PlayButtonContainer .ButtonChild *,
+.PlayButtonContainer [role="button"] * {
+  color: var(--hf-accent-contrast) !important;
+  fill: var(--hf-accent-contrast) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+body.hf-play-only .PlayButtonContainer > :not(:first-child) {
+  display: none !important;
+}
+
+body:not(.hf-header-center) .FriendsButton.hf-friends-float {
+  padding: 0 10px !important;
+  width: 38px !important;
+  height: 38px !important;
+}
+body:not(.hf-header-center) .FriendsButton.hf-friends-float .Text {
+  display: none !important;
+}
+body.hf-header-center .FriendsButton.hf-friends-float {
+  width: auto !important;
+  padding: 0 15px !important;
+}
+body.hf-header-center .FriendsButton.hf-friends-float .Text {
+  display: inline-block !important;
+}
+
+body.hf-accent-all-text .PlayBar .InnerContainer .PlayButtonContainer,
+body.hf-accent-all-text .PlayBar .InnerContainer .PlayButtonContainer *,
+.PlayBar .InnerContainer .PlayButtonContainer *,
+.PlayButtonContainer .ButtonText,
+.PlayButtonContainer svg,
+.PlayButtonContainer svg path {
+  color: var(--hf-accent-contrast) !important;
+  fill: var(--hf-accent-contrast) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+.PlayButtonContainer {
+  width: auto !important;
+  min-width: 0 !important;
+}
+.PlayButtonContainer .PlayButton,
+.PlayButtonContainer > .ButtonChild:first-child {
+  width: auto !important;
+  min-width: 178px !important;
+  max-width: none !important;
+  padding: 0 24px !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+body.hf-play-only .PlayButtonContainer .PlayButton,
+body.hf-play-only .PlayButtonContainer > .ButtonChild:first-child {
+  width: auto !important;
+  min-width: 192px !important;
+  max-width: none !important;
+  height: 46px !important;
+  padding: 0 28px !important;
+  font-size: 15px !important;
+}
+
+body .PlayBar .InnerContainer .PlayButtonContainer .PlayButton,
+body .PlayBar .InnerContainer .PlayButtonContainer .PlayButton div,
+body .PlayBar .InnerContainer .PlayButtonContainer .PlayButton span,
+body .PlayBar .InnerContainer .PlayButtonContainer .ButtonText,
+body.hf-accent-all-text .PlayBar .InnerContainer .PlayButtonContainer .PlayButton,
+body.hf-accent-all-text .PlayBar .InnerContainer .PlayButtonContainer .PlayButton div,
+body.hf-accent-all-text .PlayBar .InnerContainer .PlayButtonContainer .PlayButton span,
+body.hf-accent-all-text .PlayBar .InnerContainer .PlayButtonContainer .ButtonText {
+  color: var(--hf-accent-contrast) !important;
+  fill: var(--hf-accent-contrast) !important;
+}
+
+body:not(.hf-accent-all-text) svg.hf-logo-svg,
+body:not(.hf-accent-all-text) svg.hf-logo-svg path,
+body:not(.hf-accent-all-text) svg.hf-logo-svg rect,
+body:not(.hf-accent-all-text) svg.hf-logo-svg line,
+body:not(.hf-accent-all-text) svg.hf-logo-svg circle {
+  stroke: var(--hf-text-muted) !important;
+  fill: none !important;
+}
+body:not(.hf-accent-all-text) svg.hf-brand-svg,
+body:not(.hf-accent-all-text) svg.hf-brand-svg path {
+  fill: var(--hf-text-muted) !important;
+}
+body:not(.hf-accent-all-text) .LeftListSizableContainer svg circle,
+body:not(.hf-accent-all-text) .LeftListSizableContainer svg line,
+body:not(.hf-accent-all-text) .LeftListSizableContainer svg polyline {
+  stroke: var(--hf-text-muted) !important;
+}
+
+#hf-live-backdrop.hf-has-custom-media { background-image: none !important; background-color: #08090d !important; }
+
+body.hf-on-web-tab #hf-live-backdrop,
+body.hf-on-web-tab #hf-fx-canvas {
+  display: none !important;
+}
+body.hf-on-web-tab .TopBar,
+body.hf-on-web-tab.hf-topbar-transparent .TopBar,
+body.hf-on-web-tab.hf-live-bg-active .TopBar {
+  background: #08090d !important;
+  background-color: #08090d !important;
+}
+body.hf-on-web-tab .BottomBarContainer {
+  position: relative !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  background: #08090d !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  z-index: 20 !important;
+}
+body.hf-on-web-tab .FriendsButton.hf-friends-float {
+  bottom: 4px !important;
+  right: 16px !important;
+}
+
+.AppDetailsOverviewPanel,
+.AppDetailsOverviewPanel > .Container {
+  overflow: visible !important;
+}
+.AppDetailsOverviewPanel .PlayBar.hf-free-playbar {
+  z-index: 950 !important;
+  min-width: 192px !important;
+  min-height: 46px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  transition: none !important;
+}
+img.TitleLogo.hf-free-logo {
+  transition: none !important;
+}
