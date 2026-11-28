@@ -3,6 +3,8 @@
   "author": "vladhf_",
   "version": "1.0.0",
   "description": "Minimalist customizable Steam theme with fullscreen GIF/video backgrounds, 13 lightweight canvas effects, free-move game logo & play bar, per-zone colors, themed Friends window, and live JS/CSS editor (Alt+B).",
+  "header_image": "https://github.com/user-attachments/assets/2807f2e8-294a-41d2-9782-01802e9855a6",
+  "splash_image": "https://github.com/user-attachments/assets/9267b4fd-f63f-4506-9fa1-6ba413d91984",
   "UseDefaultPatches": true,
   "Steam-WebKit": "webkit.css",
   "github": {
